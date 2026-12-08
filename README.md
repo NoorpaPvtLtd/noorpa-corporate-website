@@ -12,9 +12,9 @@ A responsive, multi-page static website built with HTML, CSS and vanilla JavaScr
 - contact.html — Contact
 
 ## Before publishing
-1. Confirm that the logo in `assets/images/noorpa-logo-dark.jpg` is the correct approved logo variant. It was cropped from the existing NOORPA Logo Brand Showcase image.
-2. In `js/contact.js`, replace `REPLACE_WITH_OFFICIAL_EMAIL` with the official NOORPA inbox.
-3. In `contact.html`, replace placeholder contact details with verified company details.
+1. The supplied blue-and-gold NOORPA logo is used from `assets/images/noorpa-official-logo.png`. The original user-supplied blue-and-gold logo image is used in the header and favicon.
+2. The official phone, email, registered office address and CIN are populated in the contact page and site footer.
+3. The four proposed director names appear on the Our Team page without photographs and are clearly marked subject to confirmation of official appointments.
 4. Review all HarbourPro module descriptions. They are presented as proposed product scope, not claims that every module is already live.
 5. Add approved product screenshots and company imagery if available.
 
