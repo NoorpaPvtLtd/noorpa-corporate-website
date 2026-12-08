@@ -12,8 +12,8 @@ A responsive, multi-page static website built with HTML, CSS and vanilla JavaScr
 - contact.html — Contact
 
 ## Before publishing
-1. The supplied blue-and-gold NOORPA logo is used from `assets/images/noorpa-official-logo.png`. The original user-supplied blue-and-gold logo image is used in the header and favicon.
-2. The official phone, email, registered office address and CIN are populated in the contact page and site footer.
+1. The exact supplied blue-and-gold emblem is used from `assets/images/noorpa-official-logo.png` in the header and favicon. The NOORPA wordmark is displayed beside the emblem as live text; the image file itself is unchanged.
+2. The official phone (+91 9092444221), email (contact@noorpa.com), registered office address, CIN (U62020TN2026PTC199054) and incorporation date (12 October 2026) are populated on the website.
 3. The four proposed director names appear on the Our Team page without photographs and are clearly marked subject to confirmation of official appointments.
 4. Review all HarbourPro module descriptions. They are presented as proposed product scope, not claims that every module is already live.
 5. Add approved product screenshots and company imagery if available.
