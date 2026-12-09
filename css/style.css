@@ -67,3 +67,15 @@ html[data-theme="dark"] .contact-item a{color:#66dce9}
 .nav-links .account-link{display:inline-flex;align-items:center;border:1px solid rgba(0,201,223,.7);border-radius:5px;padding:6px 11px;color:var(--cyan);font-weight:700;white-space:nowrap}
 .nav-links .account-link:hover{background:rgba(0,201,223,.12);color:#fff}
 @media(max-width:700px){.nav-links .account-link{align-self:flex-start;padding:8px 12px;margin-top:4px}}
+
+
+/* Navigation alignment: keep the full menu grouped toward the left */
+@media(min-width:701px){
+  .nav{justify-content:flex-start}
+  .nav-links{flex:1;justify-content:flex-start;margin-left:24px;gap:20px}
+  .nav-cta{margin-left:auto;flex:0 0 auto}
+}
+@media(max-width:700px){
+  .nav{justify-content:space-between}
+  .nav-links{margin-left:0;flex:none}
+}
