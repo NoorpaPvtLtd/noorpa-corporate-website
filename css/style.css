@@ -125,23 +125,13 @@ html[data-theme="dark"] .director-card{background:var(--surface);border-color:va
  .hero{min-height:500px}
 }
 
-/* Director portraits: monochrome backing with a retained clean border */
+/* Director portraits: simple transparent border, no decorative frame */
 .director-portrait{
- position:relative;
- border:1px solid rgba(0,201,223,.78);
- outline:1px solid rgba(221,185,112,.5);
- outline-offset:3px;
+ border:1px solid transparent;
+ outline:0;
  box-shadow:none;
  background-color:#fff;
 }
 .director-portrait::after{display:none;content:none}
-html[data-theme="dark"] .director-portrait{
- background-color:#000;
- border-color:rgba(0,201,223,.78);
- outline-color:rgba(221,185,112,.5);
-}
-html[data-theme="light"] .director-portrait{
- background-color:#fff;
- border-color:rgba(0,133,157,.8);
- outline-color:rgba(176,133,62,.58);
-}
+html[data-theme="dark"] .director-portrait{background-color:#000}
+html[data-theme="light"] .director-portrait{background-color:#fff}
