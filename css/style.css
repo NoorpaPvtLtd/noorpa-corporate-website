@@ -109,3 +109,15 @@ html[data-theme="dark"] .director-card{background:var(--surface);border-color:va
  .nav{min-height:54px}.nav-links{max-height:calc(100dvh - 54px)}.hero{padding:12px 0}.hero-content{padding:8px 0}
  .hero h1{font-size:clamp(1.65rem,4.8vw,2.2rem)}.hero-note{margin-top:8px}.page-hero{padding:16px 0}.section{padding:26px 0}
 }
+/* Tablet portrait: use readable two-column cards and stack wide content */
+@media(orientation:portrait) and (min-width:761px) and (max-width:1024px){
+ .container{width:calc(100% - 48px)}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .split{grid-template-columns:minmax(0,1fr);gap:28px}
+ .visual-panel{min-height:260px}
+ .contact-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+ .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+ .section{padding:64px 0}
+ .hero{min-height:500px}
+}
