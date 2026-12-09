@@ -201,6 +201,7 @@ a,button{touch-action:manipulation}
 
 
 /* Approved NOORPA compact utility header: account + theme icons */
+@media(min-width:961px){.nav-actions{order:3}.nav-cta{order:4;margin-left:0;flex:0 0 auto}.menu-toggle{order:5}}
 .nav{gap:clamp(10px,1.3vw,20px)}
 .nav-actions{display:flex;align-items:center;gap:clamp(10px,1.2vw,18px);flex:0 0 auto}
 .account-icon{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;color:#f4fbff;border:0;background:transparent;border-radius:8px;flex:0 0 auto}
