@@ -198,3 +198,47 @@ a,button{touch-action:manipulation}
   .page-hero h1{font-size:clamp(2rem,5.5vw,3rem)}
   .section{padding:42px 0}
 }
+
+
+/* Approved NOORPA compact utility header: account + theme icons */
+.nav{gap:clamp(10px,1.3vw,20px)}
+.nav-actions{display:flex;align-items:center;gap:clamp(10px,1.2vw,18px);flex:0 0 auto}
+.account-icon{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;color:#f4fbff;border:0;background:transparent;border-radius:8px;flex:0 0 auto}
+.account-icon svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.account-icon:hover,.theme-toggle:hover{color:var(--cyan);background:rgba(0,201,223,.10)}
+.theme-toggle{width:42px;height:42px;min-width:42px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:transparent;color:#f4fbff}
+.theme-icon{font-size:1.85rem;line-height:1;color:currentColor}
+.theme-label{display:none!important}
+.menu-toggle{display:none}
+@media(max-width:960px){
+ .nav{height:72px;gap:clamp(8px,1.5vw,14px);justify-content:space-between}
+ .brand{order:1;flex:0 0 auto}
+ .brand img{width:118px;height:70px}
+ .nav-links{display:none;position:absolute;top:72px;left:0;right:0;z-index:30;margin:0;padding:12px 22px 20px;background:#06182b;flex-direction:column;align-items:stretch;gap:0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 16px 28px rgba(0,0,0,.22);max-height:calc(100vh - 72px);overflow-y:auto;font-size:1rem}
+ .nav-links.open{display:flex}
+ .nav-links a{display:flex;align-items:center;min-height:44px;padding:9px 4px;border-bottom:1px solid rgba(255,255,255,.07)}
+ .nav-actions{order:2;margin-left:auto;gap:clamp(6px,1.4vw,14px)}
+ .account-icon,.theme-toggle{width:40px;height:42px;min-width:40px}
+ .account-icon svg{width:28px;height:28px}
+ .theme-icon{font-size:1.75rem}
+ .nav-cta{order:3;display:inline-flex;margin:0;padding:10px 13px;font-size:.82rem;white-space:nowrap;flex:0 0 auto}
+ .menu-toggle{display:block;order:4;flex:0 0 auto;min-width:42px;min-height:42px;padding:6px 9px;border:0;background:transparent;color:#f4fbff;font-size:1.8rem;line-height:1}
+}
+@media(max-width:700px){
+ .nav{height:66px;gap:6px}
+ .brand img{width:94px;height:58px}
+ .nav-links{top:66px;padding-left:18px;padding-right:18px}
+ .nav-actions{gap:2px}
+ .account-icon,.theme-toggle{width:34px;height:40px;min-width:34px}
+ .account-icon svg{width:25px;height:25px}
+ .theme-icon{font-size:1.55rem}
+ .nav-cta{padding:9px 10px;font-size:.76rem}
+ .menu-toggle{min-width:36px;min-height:40px;padding:4px 5px;font-size:1.65rem}
+}
+@media(max-width:360px){
+ .brand img{width:82px}
+ .nav{gap:3px}
+ .nav-cta{padding:8px 8px;font-size:.72rem}
+ .account-icon,.theme-toggle{width:31px;min-width:31px}
+ .menu-toggle{min-width:32px}
+}
