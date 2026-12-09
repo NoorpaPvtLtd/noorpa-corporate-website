@@ -19,3 +19,17 @@
 .brand{gap:0}
 .brand img{width:148px;height:88px;object-fit:contain;object-position:left center}
 @media(max-width:700px){.brand img{width:112px;height:72px}}
+
+/* NOORPA directors: animated 3D cartoon portrait cards */
+.director-grid{align-items:stretch}
+.director-card{overflow:hidden;text-align:left;padding:18px;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.director-card:hover{transform:translateY(-8px);border-color:rgba(0,210,225,.65);box-shadow:0 22px 55px rgba(0,190,220,.14)}
+.director-portrait{width:100%;aspect-ratio:1/1.04;border-radius:14px;background-image:url('../assets/images/directors-cartoon.webp');background-repeat:no-repeat;background-size:200% 200%;background-color:#087f89;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);animation:directorFloat 5s ease-in-out infinite;transform-origin:50% 65%}
+.director-card:nth-child(2) .director-portrait{animation-delay:-1.2s}
+.director-card:nth-child(3) .director-portrait{animation-delay:-2.4s}
+.director-card:nth-child(4) .director-portrait{animation-delay:-3.6s}
+.director-card h3{margin:18px 0 5px}
+.director-card p{margin:0;color:var(--muted)}
+@keyframes directorFloat{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-5px) rotate(.4deg)}}
+@media(hover:hover){.director-card:hover .director-portrait{transform:scale(1.025) translateY(-2px);filter:saturate(1.08)}}
+@media(prefers-reduced-motion:reduce){.director-card,.director-portrait{animation:none!important;transition:none!important}}
