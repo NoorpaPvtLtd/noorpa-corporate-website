@@ -136,3 +136,5 @@ html[data-theme="dark"] .director-card{background:var(--surface);border-color:va
 .director-portrait::after{display:none;content:none}
 html[data-theme="dark"] .director-portrait{background-color:#000}
 html[data-theme="light"] .director-portrait{background-color:#fff}
+
+.footer-brand img{display:block;width:150px;max-width:100%;height:auto;object-fit:contain;object-position:left center}
