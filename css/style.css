@@ -79,3 +79,19 @@ html[data-theme="dark"] .contact-item a{color:#66dce9}
   .nav{justify-content:space-between}
   .nav-links{margin-left:0;flex:none}
 }
+
+
+/* Header refinement: navigation tabs start immediately after the logo */
+@media(min-width:701px){
+  .nav{justify-content:flex-start;gap:18px}
+  .brand{order:1;flex:0 0 auto}
+  .nav-links{order:2;flex:0 1 auto;margin:0;justify-content:flex-start;gap:clamp(12px,1.35vw,21px);font-size:.84rem}
+  .theme-toggle{order:3;margin-left:auto;flex:0 0 auto}
+  .nav-cta{order:4;margin-left:0;flex:0 0 auto;padding:11px 15px}
+}
+@media(min-width:701px) and (max-width:1200px){
+  .nav{gap:12px}
+  .nav-links{gap:11px;font-size:.78rem}
+  .brand img{width:125px}
+  .nav-cta{padding:10px 12px;font-size:.82rem}
+}
