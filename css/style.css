@@ -125,12 +125,12 @@ html[data-theme="dark"] .director-card{background:var(--surface);border-color:va
  .hero{min-height:500px}
 }
 
-/* Circular director portraits with a transparent border */
+/* Circular director portraits with a refined NOORPA gold accent */
 .director-portrait{
- border:1px solid transparent;
+ border:2px solid #c8a45d;
  border-radius:50%;
  outline:0;
- box-shadow:none;
+ box-shadow:0 0 0 3px rgba(200,164,93,.16);
  background-color:#fff;
 }
 .director-portrait::after{display:none;content:none}
