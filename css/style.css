@@ -125,9 +125,10 @@ html[data-theme="dark"] .director-card{background:var(--surface);border-color:va
  .hero{min-height:500px}
 }
 
-/* Director portraits: simple transparent border, no decorative frame */
+/* Circular director portraits with a transparent border */
 .director-portrait{
  border:1px solid transparent;
+ border-radius:50%;
  outline:0;
  box-shadow:none;
  background-color:#fff;
