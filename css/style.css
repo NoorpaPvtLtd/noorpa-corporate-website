@@ -61,3 +61,9 @@ html[data-theme="dark"] .form-note{color:var(--text-muted)}
 html[data-theme="dark"] .contact-item a{color:#66dce9}
 @media(max-width:700px){.nav{gap:10px}.theme-toggle{margin-left:auto;min-width:76px;padding:8px 9px;font-size:.8rem}.menu-toggle{flex:0 0 auto}.nav-links{background:#06182b}}
 @media(prefers-reduced-motion:reduce){body{transition:none}}
+
+
+/* NOORPA Accounts navigation link */
+.nav-links .account-link{display:inline-flex;align-items:center;border:1px solid rgba(0,201,223,.7);border-radius:5px;padding:6px 11px;color:var(--cyan);font-weight:700;white-space:nowrap}
+.nav-links .account-link:hover{background:rgba(0,201,223,.12);color:#fff}
+@media(max-width:700px){.nav-links .account-link{align-self:flex-start;padding:8px 12px;margin-top:4px}}
