@@ -179,7 +179,7 @@ a,button{touch-action:manipulation}
 
 
 /* Landscape phones: prevent desktop navigation from squeezing the header */
-@media(orientation:landscape) and (max-height:600px) and (pointer:coarse){
+@media(orientation:landscape) and (max-height:700px) and (max-width:1600px){
   .nav{height:64px;gap:10px;justify-content:space-between}
   .brand{order:1;flex:0 0 auto}
   .brand img{width:96px;height:58px}
