@@ -3229,4 +3229,30 @@ html[data-noorpa-app="accounts"] #workspace #mobileSectionPanel#mobileSectionPan
  }
 }
 </style>
+
+<script id="noorpa-section-menu-click-handler">
+(()=> {
+ const toggle=document.getElementById('sectionMenuToggle');
+ const panel=document.getElementById('mobileSectionPanel');
+ if(!toggle||!panel)return;
+ toggle.addEventListener('click',event=>{
+  event.preventDefault();event.stopPropagation();
+  const open=panel.classList.toggle('open');
+  toggle.setAttribute('aria-expanded',String(open));
+  const profile=document.getElementById('profileMenu');
+  const profileToggle=document.getElementById('profileToggle');
+  profile?.classList.remove('open');
+  profileToggle?.setAttribute('aria-expanded','false');
+ });
+ panel.addEventListener('click',event=>{
+  const item=event.target.closest('[data-mobile-tab]');
+  if(!item)return;
+  event.preventDefault();event.stopPropagation();
+  const tab=item.dataset.mobileTab;
+  document.querySelector('#nav button[data-tab="'+tab+'"]')?.click();
+  panel.classList.remove('open');
+  toggle.setAttribute('aria-expanded','false');
+ });
+})();
+</script>
 </body></html>
