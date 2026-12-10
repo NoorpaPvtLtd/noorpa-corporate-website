@@ -1,0 +1,5 @@
+# Friendly NOORPA Hub entry points
+/hub/homepage /hub/ 200
+/hub/login /hub/accounts/ 302
+/hub/accounts /hub/accounts/ 301
+/hub/labs /hub/labs/ 301
