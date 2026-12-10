@@ -6,13 +6,45 @@
 <meta name="theme-color" content="#06182b">
 <link rel="icon" type="image/png" sizes="any" href="/assets/images/noorpa-full-logo.webp?v=20261209-2"><link rel="shortcut icon" type="image/png" href="/assets/images/noorpa-full-logo.webp?v=20261209-2"><link rel="apple-touch-icon" href="/assets/images/noorpa-full-logo.webp?v=20261209-2"><link rel="stylesheet" href="css/style.css?v=20261209-3">
 <link rel="stylesheet" href="/noorpa-design-system.css?v=1">
+<style>
+.account-icon{position:relative;cursor:pointer}
+.account-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hub-popover[hidden]{display:none!important}
+.hub-popover{position:absolute;z-index:1200;right:max(24px,calc((100vw - 1180px)/2));top:calc(100% + 12px);width:min(370px,calc(100vw - 28px));padding:20px;border:1px solid #29465c;border-radius:18px;background:linear-gradient(150deg,#102b42,#081b2c 78%);color:#eef7fb;box-shadow:0 22px 70px #0008;animation:hubIn .16s ease-out}
+@keyframes hubIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.hub-popover-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hub-kicker{font-size:9px;letter-spacing:.19em;color:#56d6e4;font-weight:800}
+.hub-popover h2{font-size:20px;line-height:1.2;margin:5px 0 0;color:#f2f8fb}
+.hub-close{border:1px solid #315168;background:#122f45;color:#c7d9e4;border-radius:9px;width:32px;height:32px;min-height:32px;font-size:21px;line-height:1}
+.hub-description{margin:10px 0 15px;color:#a8bdca;font-size:12px}
+.hub-app-link{display:flex;align-items:center;gap:12px;padding:13px 12px;border:1px solid #28485e;border-radius:13px;background:#0c2539;color:#f0f7fa;text-decoration:none;margin-top:9px;transition:border-color .16s,transform .16s,background .16s}
+.hub-app-link:hover,.hub-app-link:focus-visible{border-color:#43cddd;background:#12344a;transform:translateY(-1px)}
+.hub-app-icon{width:40px;height:40px;flex:none;border-radius:11px;background:#123b50;color:#52d4e3;display:grid;place-items:center}
+.hub-app-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hub-app-link b,.hub-app-link small{display:block}
+.hub-app-link b{font-size:13px;font-weight:700}
+.hub-app-link small{font-size:10px;color:#a4bac8;margin-top:3px}
+.hub-arrow{margin-left:auto;color:#56d6e4;font-size:18px}
+.hub-popover-foot{border-top:1px solid #29465a;margin-top:15px;padding-top:12px;font-size:8px;letter-spacing:.13em;color:#7794a5;text-align:center}
+.hub-popover-foot span{color:#45cbd9;margin:0 3px}
+@media(max-width:700px){.hub-popover{position:fixed;top:72px;right:12px;width:min(370px,calc(100vw - 24px))}}
+@media(max-width:700px) and (orientation:landscape){.hub-popover{top:62px;max-height:calc(100svh - 74px);overflow:auto}}
+@media(prefers-reduced-motion:reduce){.hub-popover{animation:none}}
+</style>
 </head><body>
 <header class="site-header"><div class="container nav">
 <a class="brand" href="index.html"><img src="assets/images/noorpa-full-logo.webp" alt="NOORPA Private Limited"></a>
 <nav class="nav-links" aria-label="Main navigation"><a href="index.html" class="active">Home</a><a href="about.html" class="">About Us</a><a href="harbourpro.html" class="">HarbourPro</a><a href="ocean-intelligence.html" class="">Ocean Intelligence</a><a href="technology.html" class="">Technology</a><a href="team.html" class="">Our Team</a><a href="contact.html" class="">Contact Us</a></nav><div class="nav-actions" aria-label="Account and display settings">
-<a class="account-icon" href="/hub/" aria-label="Open NOORPA Hub" title="NOORPA Hub">
-<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"></circle><path d="M4.5 21v-1.8a7.5 7.5 0 0 1 15 0V21"></path></svg>
-</a>
+<button class="account-icon" id="hubLauncher" type="button" aria-label="Open NOORPA applications" aria-haspopup="dialog" aria-expanded="false" title="NOORPA applications">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.4"></rect><rect x="14" y="4" width="6" height="6" rx="1.4"></rect><rect x="4" y="14" width="6" height="6" rx="1.4"></rect><rect x="14" y="14" width="6" height="6" rx="1.4"></rect></svg>
+</button>
+<div class="hub-popover" id="hubPopover" role="dialog" aria-modal="false" aria-labelledby="hubTitle" hidden>
+<div class="hub-popover-head"><div><span class="hub-kicker">NOORPA WORKSPACE</span><h2 id="hubTitle">Your applications</h2></div><button class="hub-close" id="hubClose" type="button" aria-label="Close applications">×</button></div>
+<p class="hub-description">Choose a workspace to continue.</p>
+<a class="hub-app-link" href="/hub/accounts/"><span class="hub-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"></rect><path d="M3.5 10h17M7 15h4"></path></svg></span><span><b>NOORPA Accounts</b><small>Business and financial operations</small></span><span class="hub-arrow" aria-hidden="true">↗</span></a>
+<a class="hub-app-link" href="/hub/labs/"><span class="hub-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 15c2.2 0 2.2-2 4.5-2S9.8 15 12 15s2.2-2 4.5-2S18.8 15 21 15M3 19c2.2 0 2.2-2 4.5-2s2.3 2 4.5 2 2.2-2 4.5-2 2.3 2 4.5 2M12 3v6m-3-3 3 3 3-3"></path></svg></span><span><b>NOORPA PFZ Labs</b><small>Ocean data and fishing intelligence</small></span><span class="hub-arrow" aria-hidden="true">↗</span></a>
+<div class="hub-popover-foot">NOORPA PRIVATE LIMITED <span>·</span> MARINE TECHNOLOGY</div>
+</div>
 <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
 </div>
 
@@ -34,4 +66,12 @@
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-grid"><div><div class="footer-brand"><img src="assets/images/noorpa-full-logo.webp" alt="NOORPA Private Limited"></div><p>Marine Technology & Ocean Intelligence.<br>Engineering practical digital solutions for the maritime and fishing industries.</p></div><div><h4>Explore</h4><div class="footer-links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="harbourpro.html">HarbourPro</a><a href="ocean-intelligence.html">Ocean Intelligence</a><a href="technology.html">Technology</a></div></div><div><h4>Get in touch</h4><p>NOORPA PRIVATE LIMITED<br>27/B, Kavalan Street, Kanchipuram, Kancheepuram – 631501, Tamil Nadu, India<br><a href="tel:+919092444221">+91 9092444221</a><br><a href="mailto:contact@noorpa.com">contact@noorpa.com</a><br>CIN: U62020TN2026PTC199054</p><a href="contact.html">Business enquiries →</a></div></div><div class="copyright"><span>© <span id="year"></span> NOORPA Private Limited. All rights reserved.</span><span>Marine Technology · Ocean Intelligence</span></div></div></footer>
 <script src="js/main.js?v=20261209-2"></script><script src="js/contact.js"></script>
-</body></html>
+<script>
+(()=>{const trigger=document.getElementById('hubLauncher'),panel=document.getElementById('hubPopover'),close=document.getElementById('hubClose');if(!trigger||!panel||!close)return;
+const setOpen=open=>{panel.hidden=!open;trigger.setAttribute('aria-expanded',String(open));if(open)close.focus();else trigger.focus()};
+trigger.addEventListener('click',()=>setOpen(panel.hidden));
+close.addEventListener('click',()=>setOpen(false));
+document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!trigger.contains(e.target))setOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)setOpen(false)});
+})();
+</script></body></html>
