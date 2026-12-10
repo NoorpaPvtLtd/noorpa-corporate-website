@@ -10,14 +10,19 @@
 <header class="site-header"><div class="container nav">
 <a class="brand" href="index.html"><img src="assets/images/noorpa-full-logo.webp" alt="NOORPA Private Limited"></a>
 <nav class="nav-links" aria-label="Main navigation"><a href="index.html" class="">Home</a><a href="about.html" class="">About Us</a><a href="harbourpro.html" class="">HarbourPro</a><a href="ocean-intelligence.html" class="">Ocean Intelligence</a><a href="technology.html" class="">Technology</a><a href="team.html" class="">Our Team</a><a href="contact.html" class="active">Contact Us</a></nav><div class="nav-actions" aria-label="Account and display settings">
-<a class="account-icon" href="/hub/" aria-label="Open NOORPA Hub" title="NOORPA Hub">
-<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"></circle><path d="M4.5 21v-1.8a7.5 7.5 0 0 1 15 0V21"></path></svg>
-</a>
-<button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+<button class="account-icon" id="hubLauncher" type="button" aria-label="Open NOORPA Hub" aria-haspopup="dialog" aria-expanded="false" title="NOORPA Hub"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></button>
 </div>
 
 <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 </div></header>
+<div id="hubPopover" role="dialog" aria-modal="true" aria-labelledby="hubTitle" hidden>
+ <div class="hub-head"><img class="hub-brand" src="/assets/images/noorpa-full-logo.webp" alt="NOORPA Private Limited"><button class="hub-close" id="hubClose" type="button" aria-label="Close NOORPA Hub">×</button></div>
+ <h2 id="hubTitle">NOORPA Hub</h2><p>Choose your workspace</p>
+ <div class="hub-apps">
+  <a class="hub-app-link" href="/hub/accounts/"><span class="hub-app-icon">▣</span><span><b>NOORPA Accounts</b><small>Business and financial operations</small></span><span class="arrow">→</span></a>
+  <a class="hub-app-link" href="/hub/labs/"><span class="hub-app-icon">≋</span><span><b>PFZ Labs</b><small>Marine data and fishing intelligence</small></span><span class="arrow">→</span></a>
+ </div>
+</div>
 <main>
 <section class="page-hero"><div class="container"><div class="breadcrumb">NOORPA / Contact</div><div class="eyebrow">Start a conversation</div><h1>Let's build better marine solutions together.</h1><p>Reach out for company information, HarbourPro enquiries, technology collaborations and partnership discussions.</p></div></section>
 <section class="section"><div class="container contact-grid"><div><div class="kicker">Contact information</div><h2>Connect with NOORPA.</h2><p>Contact our team directly using the official company details below, or send an enquiry using the form.</p><div class="contact-item"><b>Company</b><small>NOORPA PRIVATE LIMITED</small></div><div class="contact-item"><b>Website</b><small>www.noorpa.com</small></div><div class="contact-item"><b>Phone</b><small><a href="tel:+919092444221">+91 9092444221</a></small></div><div class="contact-item"><b>Email</b><small><a href="mailto:contact@noorpa.com">contact@noorpa.com</a></small></div><div class="contact-item"><b>Registered office</b><small>27/B, Kavalan Street, Kanchipuram, Kancheepuram – 631501, Tamil Nadu, India</small></div><div class="contact-item"><b>CIN</b><small>U62020TN2026PTC199054</small></div></div>
