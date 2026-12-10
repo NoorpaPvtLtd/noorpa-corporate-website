@@ -608,12 +608,13 @@ html[data-noorpa-app] .border-success{border-color:var(--np-success-border)!impo
 html[data-noorpa-app] .border-danger{border-color:var(--np-danger-border)!important}
 html[data-noorpa-app] .border-warning{border-color:var(--np-warning-border)!important}
 html[data-noorpa-app] .border-info{border-color:var(--np-info-border)!important}
-html[data-noorpa-app] :is(.status,.badge,.pill,[data-status]){
+html[data-noorpa-app] :is(.badge,.pill,[data-status]){
   display:inline-flex;align-items:center;gap:.35em;max-width:100%;
   border-radius:999px;padding:.28em .7em;font-size:.82em;font-weight:700;
   line-height:1.35;vertical-align:middle;
 }
-html[data-noorpa-app] :is(.status,.badge,.pill,[data-status]) :is(svg,.icon){flex:none}
-html[data-noorpa-app] :is(.status,.badge,.pill,[data-status]):focus-visible{
+html[data-noorpa-app] .status{display:block;border-radius:10px;padding:12px 14px;line-height:1.5}
+html[data-noorpa-app] :is(.badge,.pill,[data-status]) :is(svg,.icon){flex:none}
+html[data-noorpa-app] :is(.badge,.pill,[data-status]):focus-visible{
   outline:2px solid var(--np-accent)!important;outline-offset:2px;
 }
