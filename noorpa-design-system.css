@@ -405,3 +405,44 @@ html[data-noorpa-app] select,
 html[data-noorpa-app] textarea{
   font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;
 }
+
+
+/* NOORPA unified border system — consistent panel, tab and table edges. */
+html[data-noorpa-app]{
+  --np-border-strong:rgba(83,128,166,.34);
+  --np-border-soft:rgba(83,128,166,.22);
+  --np-border-focus:#35c7e8;
+}
+html[data-noorpa-app] :is(.card,.panel,.app,.kpi,.login,.login-card,.dialog,.visual-panel,.feature,.stat,.entry,.section-card,.dashboard-chart,.dashboard-recent,.source,.species,.table-wrap,.tablewrap){
+  border:1px solid var(--np-border-strong)!important;
+}
+html[data-noorpa-app] :is(.table-wrap,.tablewrap){
+  border-color:var(--np-border-strong)!important;
+  border-radius:12px!important;
+  overflow:auto;
+}
+html[data-noorpa-app] :is(table,thead,tbody,tr,th,td){
+  border-color:var(--np-border-soft)!important;
+}
+html[data-noorpa-app] :is(.tabs,.tab-strip){
+  border-color:var(--np-border-soft)!important;
+}
+html[data-noorpa-app] :is(.tab,.tabs .tab){
+  outline:none;
+}
+html[data-noorpa-app] :is(.top,.section-head,.dashboard-intro){
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent;
+}
+html[data-noorpa-app] :is(.card,.panel,.app,.kpi,.login,.login-card,.dialog,.visual-panel,.feature,.stat,.section-card,.dashboard-chart,.dashboard-recent,.source,.species){
+  outline:0;
+}
+html[data-noorpa-app] :is(button,input,select,textarea,a):focus-visible{
+  outline:2px solid color-mix(in srgb,var(--np-border-focus) 72%,transparent);
+  outline-offset:2px;
+}
+html[data-noorpa-app] :is(.site-header,header,#workspace>header,aside){
+  border-color:var(--np-border-soft)!important;
+}
