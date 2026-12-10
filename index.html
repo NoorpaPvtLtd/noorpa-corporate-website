@@ -148,6 +148,25 @@ html[data-noorpa-app="corporate"] body main section.hero .hero-content .hero-act
  #hubPopover .hub-app-link small{font-size:11px!important}
  #hubPopover .hub-app-link .arrow{font-size:15px!important}
 }
+</style>
+<style id="noorpa-hub-inline-login">
+#hubPopover.is-login{width:min(540px,calc(100vw - 36px))!important;min-height:0!important;max-height:calc(100svh - 36px)!important;padding:24px!important;justify-content:flex-start!important}
+#hubPopover.is-login .hub-head{min-height:112px!important;margin-bottom:4px!important}
+#hubPopover.is-login .hub-brand{width:150px!important;height:108px!important}
+#hubPopover.is-login .hub-prompt{text-align:center!important;margin:0 0 12px!important;font-size:16px!important}
+#hubLoginView{width:100%!important}
+#hubLoginView[hidden]{display:none!important}
+.hub-login-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;color:#dce9f8;font-size:12px;font-weight:700}
+#hubLoginBack{border:1px solid #345474;background:#112b47;color:#eaf5ff;border-radius:8px;padding:8px 11px;font-size:12px;cursor:pointer}
+#hubLoginFrame{display:block;width:100%;height:455px;border:1px solid #2b4967;border-radius:13px;background:#071429}
+#hubPopover.is-login .hub-close{width:36px!important;height:36px!important;font-size:21px!important}
+@media(max-width:600px){
+ #hubPopover.is-login{width:calc(100vw - 24px)!important;padding:14px!important}
+ #hubPopover.is-login .hub-head{min-height:88px!important}
+ #hubPopover.is-login .hub-brand{width:120px!important;height:84px!important}
+ #hubLoginFrame{height:min(455px,calc(100svh - 230px))!important;min-height:350px}
+ .hub-login-toolbar{font-size:11px}
+}
 </style></head><body>
 <header class="site-header"><div class="container nav">
 <a class="brand" href="index.html"><img src="assets/images/noorpa-full-logo.webp" alt="NOORPA Private Limited"></a>
@@ -163,7 +182,10 @@ html[data-noorpa-app="corporate"] body main section.hero .hero-content .hero-act
  <div class="hub-apps">
   <a class="hub-app-link" href="/hub/accounts/"><span class="hub-app-icon">▣</span><span><b>NOORPA Accounts</b><small>Business and financial operations</small></span><span class="arrow">→</span></a>
   <a class="hub-app-link" href="/hub/labs/"><span class="hub-app-icon">≋</span><span><b>PFZ Labs</b><small>Marine data and fishing intelligence</small></span><span class="arrow">→</span></a>
- </div>
+ </div><div id="hubLoginView" hidden>
+ <div class="hub-login-toolbar"><button id="hubLoginBack" type="button">← Back to workspaces</button><span id="hubLoginTitle">Secure sign in</span></div>
+ <iframe id="hubLoginFrame" title="Secure NOORPA workspace sign in" src="about:blank" loading="lazy" referrerpolicy="same-origin"></iframe>
+</div>
 </div>
 <main>
 <section class="hero"><div class="hero-grid"></div><div class="container"><div class="hero-content">
