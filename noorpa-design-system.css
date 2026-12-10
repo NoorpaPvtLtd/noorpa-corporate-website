@@ -45,3 +45,39 @@ img,svg{max-width:100%}
  :where(.login-story h1){font-size:clamp(24px,4vw,36px)}
  :where(.login-card){padding:18px}
 }
+
+/* NOORPA unified visual layer — marine premium refresh */
+:root{
+ --noorpa-navy:#071a30;--noorpa-navy-2:#0b2a47;--noorpa-cyan:#39c9d7;
+ --noorpa-gold:#d8b879;--noorpa-radius:16px;
+}
+html{scrollbar-gutter:stable}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+:where(.card,.panel,.app,.kpi,.login,.visual-panel){
+ border-radius:var(--noorpa-radius);
+}
+:where(button,.btn,.app){transition:transform .18s ease,border-color .18s ease,background-color .18s ease,box-shadow .18s ease}
+:where(button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible){
+ outline:2px solid var(--noorpa-cyan);outline-offset:3px
+}
+.noorpa-header-logo,.brand-logo,.pfz-brand .brand-logo{
+ width:clamp(116px,16vw,190px);height:auto;max-height:48px;object-fit:contain;object-position:left center
+}
+@media(max-width:700px){
+ :where(header){flex-wrap:wrap}
+ :where(.nav-links){max-width:100%}
+ :where(.apps,.cards,.grid,.cards3){grid-template-columns:repeat(2,minmax(0,1fr))}
+ :where(main,.wrap){min-width:0;max-width:100%}
+}
+@media(max-width:480px){
+ :where(.apps,.cards,.grid,.cards3){grid-template-columns:minmax(0,1fr)}
+ :where(.panel,.card,.app,.kpi){border-radius:13px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ :where(body){min-height:100svh}
+ :where(header){position:relative}
+ :where(.apps,.cards,.grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
