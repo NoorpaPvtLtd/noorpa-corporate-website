@@ -78,6 +78,46 @@ th{background:#edf2ef!important;color:#647a72!important}td{border-color:#dce5df!
 .hub-app-link{background:#edf2ef!important;border-color:#dce5df!important}.hub-app-icon{background:#dcebe4!important;color:#416e64!important}
 .hub-popover-foot{border-color:#dce5df!important;color:#788985!important}
 @media(prefers-color-scheme:dark){html{color-scheme:light}body{background:#f4f2ed!important;color:#29413d!important}}
+</style><style>
+/* Final cascade: corporate app shell follows the approved dark dashboard reference */
+:root{color-scheme:dark;--page:#080f24;--surface:#101b38;--surface-soft:#0d1730;--text:#eef3ff;--muted:#a7b5d0;--line:#26365a;--cyan:#29c9e8;--navy:#080f24;--header:#080f24;--header-text:#cbd7f0;--shadow:0 12px 36px rgba(0,0,0,.22)}
+html,body{background:#080f24!important;color:#eef3ff!important}
+.site-header{position:fixed!important;inset:0 auto 0 0!important;width:250px!important;height:100vh!important;background:#080f24!important;border-right:1px solid #26365a!important}
+.site-header .nav{height:100%!important;min-height:0!important;width:100%!important;padding:24px 16px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:24px!important}
+.brand{padding:0 10px 18px!important;border-bottom:1px solid #26365a!important}.brand img{width:164px!important;height:66px!important}
+.nav-links{display:flex!important;position:static!important;max-height:none!important;overflow:visible!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important;color:#9eacc8!important;font-size:14px!important;white-space:normal!important}
+.nav-links a{display:flex!important;align-items:center!important;min-height:43px!important;padding:10px 13px!important;border:0!important;border-radius:8px!important;color:#aab8d3!important}
+.nav-links a.active,.nav-links a:hover{background:#142b50!important;color:#fff!important}.nav-links a.active{box-shadow:inset 3px 0 #29c9e8!important}
+.nav-actions{margin-top:auto!important;padding:14px 8px 4px!important;border-top:1px solid #26365a!important}
+.account-icon{background:#15284a!important;color:#dbeaff!important;border:1px solid #31466f!important}
+.menu-toggle{display:none!important}
+.hub-popover{position:fixed!important;top:18px!important;left:270px!important;right:auto!important;width:min(370px,calc(100vw - 290px))!important;background:#101b38!important;border:1px solid #31466f!important;color:#eef3ff!important}
+.hub-popover h2,.hub-app-link{color:#eef3ff!important}.hub-description,.hub-app-link small{color:#a7b5d0!important}
+.hub-app-link{background:#0b1630!important;border-color:#26365a!important}.hub-app-icon{background:#142b50!important;color:#29c9e8!important}
+.hub-popover-foot{border-color:#26365a!important;color:#91a4c6!important}
+main{margin-left:250px!important;min-width:0}
+.hero{background:radial-gradient(ellipse at 78% 25%,#17456a 0,transparent 36%),linear-gradient(120deg,#0a1730,#10284a 60%,#09162d)!important;color:#f4f7ff!important}
+.hero:after{background:linear-gradient(90deg,rgba(7,16,36,.9),rgba(7,16,36,.28)),repeating-linear-gradient(135deg,transparent 0 70px,rgba(65,191,225,.035) 71px 72px)!important}
+.hero h1,.section-head h2,.split h2,.cta-inner h2{color:#f4f7ff!important}
+.hero p,.section-head p,.split p,.cta-inner p{color:#b5c3dc!important}
+.eyebrow,.kicker{color:#35c9e8!important}
+.section,.section.alt{background:#0b142b!important;color:#eef3ff!important}.section.alt{background:#0e1a35!important}.section.dark{background:#080f24!important;color:#eef3ff!important}
+.card{background:#101b38!important;border:1px solid #26365a!important;color:#eef3ff!important;box-shadow:0 12px 30px #0003!important}
+.card h3{color:#f1f5ff!important}.card p{color:#a7b5d0!important}.card-icon{background:#142c50!important;color:#35c9e8!important}
+.feature{background:#101b38!important;border-color:#26365a!important}.feature b{color:#f1f5ff!important}.feature span{color:#a7b5d0!important}
+.visual-panel{background:linear-gradient(145deg,#142b50,#0a1730)!important;border:1px solid #26365a!important;color:#f1f5ff!important}
+.cta-band{background:#13284a!important;color:#f1f5ff!important}
+.site-footer{background:#060b19!important;color:#c7d4eb!important;border-top:1px solid #26365a!important}
+.site-footer p,.site-footer a{color:#98aaca!important}.site-footer h4,.footer-brand{color:#f1f5ff!important}
+.btn{background:#8b45f7!important;color:#fff!important;border-color:#8b45f7!important}.btn-outline{background:transparent!important;color:#eef3ff!important;border-color:#8295b8!important}
+@media(max-width:760px){
+ .site-header{position:sticky!important;inset:auto!important;width:100%!important;height:auto!important;border-right:0!important;border-bottom:1px solid #26365a!important}
+ .site-header .nav{height:auto!important;min-height:64px!important;padding:8px 14px!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important}
+ .brand{padding:0!important;border:0!important}.brand img{width:116px!important;height:48px!important}
+ .nav-links{display:none!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;z-index:70!important;max-height:calc(100svh - 68px)!important;overflow:auto!important;padding:10px 14px 16px!important;background:#080f24!important;border-top:1px solid #26365a!important}
+ .nav-links.open{display:flex!important}.nav-actions{margin:0 0 0 auto!important;padding:0!important;border:0!important}.menu-toggle{display:inline-flex!important;color:#e7efff!important}
+ main{margin-left:0!important}.hub-popover{top:70px!important;left:auto!important;right:12px!important;width:min(370px,calc(100vw - 24px))!important}
+}
 </style></head><body>
 <header class="site-header"><div class="container nav">
 <a class="brand" href="index.html"><img src="assets/images/noorpa-full-logo.webp" alt="NOORPA Private Limited"></a>
