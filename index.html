@@ -107,37 +107,43 @@ html[data-noorpa-app="corporate"] body main section.hero .hero-content p{color:#
 html[data-noorpa-app="corporate"] body main section.hero .hero-content h1{font-weight:780!important;text-shadow:0 2px 22px #02081755!important}
 html[data-noorpa-app="corporate"] body main section.hero .hero-content .hero-actions .btn{color:#fff!important;-webkit-text-fill-color:#fff!important}
 
-/* Enlarged NOORPA workspace popup — centered logo, no Hub title */
+/* Approved NOORPA workspace popup: centered, enlarged official logo, no Hub heading */
 #hubPopover{
- position:fixed!important;left:calc(50% + 124px)!important;top:50%!important;right:auto!important;
- transform:translate(-50%,-50%)!important;width:min(1000px,calc(100vw - 300px))!important;
- min-height:520px!important;padding:42px 48px 48px!important;border-radius:24px!important;
+ position:fixed!important;left:50%!important;top:50%!important;right:auto!important;
+ transform:translate(-50%,-50%)!important;width:min(1336px,calc(100vw - 176px))!important;
+ min-height:min(714px,calc(100svh - 72px))!important;max-height:calc(100svh - 36px)!important;
+ overflow:auto!important;padding:48px 64px 64px!important;border-radius:26px!important;
  display:flex!important;flex-direction:column!important;justify-content:center!important;
  box-shadow:0 36px 110px #000d!important;
 }
 #hubPopover[hidden]{display:none!important}
-#hubPopover .hub-head{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0 0 26px!important;min-height:150px!important}
-#hubPopover .hub-brand{width:220px!important;height:120px!important;max-width:70%!important;object-fit:contain!important}
-#hubPopover .hub-close{position:absolute!important;right:0!important;top:0!important;width:48px!important;height:48px!important;font-size:28px!important}
-#hubPopover .hub-prompt{margin:0 0 28px!important;text-align:center!important;font-size:24px!important;font-weight:600!important;color:#eaf1ff!important}
-#hubPopover .hub-apps{grid-template-columns:1fr 1fr!important;gap:24px!important}
-#hubPopover .hub-app-link{grid-template-columns:76px 1fr 32px!important;gap:20px!important;min-height:180px!important;padding:28px!important;border-radius:18px!important}
-#hubPopover .hub-app-icon{width:68px!important;height:68px!important;font-size:32px!important;border-radius:15px!important}
-#hubPopover .hub-app-link b{font-size:21px!important;line-height:1.35!important}
-#hubPopover .hub-app-link small{font-size:16px!important;line-height:1.5!important;margin-top:8px!important}
-#hubPopover .hub-app-link .arrow{font-size:30px!important}
+#hubPopover .hub-head{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0 0 8px!important;min-height:300px!important}
+#hubPopover .hub-brand{width:380px!important;height:280px!important;max-width:72%!important;object-fit:contain!important}
+#hubPopover .hub-close{position:absolute!important;right:0!important;top:0!important;width:64px!important;height:64px!important;font-size:36px!important}
+#hubPopover .hub-prompt{margin:0 0 28px!important;text-align:left!important;font-size:24px!important;font-weight:600!important;color:#eaf1ff!important}
+#hubPopover .hub-apps{grid-template-columns:1fr 1fr!important;gap:32px!important}
+#hubPopover .hub-app-link{grid-template-columns:90px 1fr 36px!important;gap:24px!important;min-height:242px!important;padding:38px!important;border-radius:22px!important}
+#hubPopover .hub-app-icon{width:90px!important;height:90px!important;font-size:38px!important;border-radius:20px!important}
+#hubPopover .hub-app-link b{font-size:28px!important;line-height:1.3!important}
+#hubPopover .hub-app-link small{font-size:22px!important;line-height:1.5!important;margin-top:10px!important}
+#hubPopover .hub-app-link .arrow{font-size:34px!important}
 @media(max-width:900px){
- #hubPopover{left:50%!important;top:50%!important;width:min(760px,calc(100vw - 36px))!important;min-height:0!important;padding:32px!important}
+ #hubPopover{width:calc(100vw - 40px)!important;min-height:0!important;padding:34px!important}
+ #hubPopover .hub-head{min-height:230px!important}
+ #hubPopover .hub-brand{width:300px!important;height:220px!important}
+ #hubPopover .hub-app-link{min-height:190px!important;padding:24px!important}
+ #hubPopover .hub-app-link b{font-size:22px!important}
+ #hubPopover .hub-app-link small{font-size:17px!important}
 }
 @media(max-width:600px){
- #hubPopover{width:calc(100vw - 24px)!important;padding:22px!important}
- #hubPopover .hub-head{min-height:112px!important;margin-bottom:18px!important}
- #hubPopover .hub-brand{width:170px!important;height:92px!important}
- #hubPopover .hub-close{width:40px!important;height:40px!important}
+ #hubPopover{width:calc(100vw - 24px)!important;max-height:calc(100svh - 24px)!important;padding:22px!important}
+ #hubPopover .hub-head{min-height:170px!important;margin-bottom:8px!important}
+ #hubPopover .hub-brand{width:230px!important;height:160px!important;max-width:75%!important}
+ #hubPopover .hub-close{width:42px!important;height:42px!important;font-size:25px!important}
  #hubPopover .hub-prompt{font-size:19px!important;margin-bottom:18px!important}
  #hubPopover .hub-apps{grid-template-columns:1fr!important;gap:12px!important}
- #hubPopover .hub-app-link{grid-template-columns:54px 1fr 24px!important;min-height:112px!important;padding:16px!important;gap:14px!important}
- #hubPopover .hub-app-icon{width:52px!important;height:52px!important;font-size:25px!important}
+ #hubPopover .hub-app-link{grid-template-columns:56px 1fr 24px!important;min-height:112px!important;padding:16px!important;gap:14px!important}
+ #hubPopover .hub-app-icon{width:54px!important;height:54px!important;font-size:25px!important}
  #hubPopover .hub-app-link b{font-size:17px!important}
  #hubPopover .hub-app-link small{font-size:13px!important}
  #hubPopover .hub-app-link .arrow{font-size:23px!important}
@@ -151,9 +157,9 @@ html[data-noorpa-app="corporate"] body main section.hero .hero-content .hero-act
 
 <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 </div></header>
-<div id="hubPopover" role="dialog" aria-modal="true" aria-labelledby="hubTitle" hidden>
- <div class="hub-head"><img class="hub-brand" src="/assets/images/noorpa-full-logo.webp" alt="NOORPA Private Limited"><button class="hub-close" id="hubClose" type="button" aria-label="Close NOORPA Hub">×</button></div>
- <h2 id="hubTitle">NOORPA Hub</h2><p>Choose your workspace</p>
+<div id="hubPopover" role="dialog" aria-modal="true" aria-labelledby="hubPrompt" hidden>
+ <div class="hub-head"><img class="hub-brand" src="/assets/images/noorpa-full-logo.webp" alt="NOORPA Private Limited"><button class="hub-close" id="hubClose" type="button" aria-label="Close workspace chooser">×</button></div>
+ <p class="hub-prompt" id="hubPrompt">Choose your workspace</p>
  <div class="hub-apps">
   <a class="hub-app-link" href="/hub/accounts/"><span class="hub-app-icon">▣</span><span><b>NOORPA Accounts</b><small>Business and financial operations</small></span><span class="arrow">→</span></a>
   <a class="hub-app-link" href="/hub/labs/"><span class="hub-app-icon">≋</span><span><b>PFZ Labs</b><small>Marine data and fishing intelligence</small></span><span class="arrow">→</span></a>
