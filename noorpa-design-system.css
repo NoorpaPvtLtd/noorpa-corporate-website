@@ -524,3 +524,96 @@ html[data-noorpa-app="corporate"] .container{width:min(1180px,calc(100% - 48px))
  html[data-noorpa-app="corporate"] .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(max-width:430px){html[data-noorpa-app="corporate"] .hero-actions{align-items:stretch!important;flex-direction:column!important}html[data-noorpa-app="corporate"] .hero-actions .btn{width:100%!important}html[data-noorpa-app="corporate"] .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+
+/* NOORPA semantic status colours — shared across all workspaces and themes. */
+html[data-noorpa-app]{
+  --np-success:#36c98f;
+  --np-success-bg:rgba(54,201,143,.15);
+  --np-success-border:rgba(54,201,143,.48);
+  --np-danger:#ff777f;
+  --np-danger-bg:rgba(255,119,127,.15);
+  --np-danger-border:rgba(255,119,127,.48);
+  --np-warning:#ffb454;
+  --np-warning-bg:rgba(255,180,84,.16);
+  --np-warning-border:rgba(255,180,84,.5);
+  --np-info:#65c8f2;
+  --np-info-bg:rgba(101,200,242,.15);
+  --np-info-border:rgba(101,200,242,.48);
+  --np-neutral:#a8b5c2;
+  --np-neutral-bg:rgba(168,181,194,.13);
+  --np-neutral-border:rgba(168,181,194,.35);
+}
+html[data-noorpa-app="corporate"],
+html[data-noorpa-app="accounts"]{
+  --np-success:#147a55;--np-success-bg:#e7f5ee;--np-success-border:#a9ddc3;
+  --np-danger:#b42332;--np-danger-bg:#fcebed;--np-danger-border:#efb8bf;
+  --np-warning:#995500;--np-warning-bg:#fff3df;--np-warning-border:#f1d09a;
+  --np-info:#176b91;--np-info-bg:#e8f4fa;--np-info-border:#b6dceb;
+  --np-neutral:#536575;--np-neutral-bg:#eef2f5;--np-neutral-border:#d4dde4;
+}
+
+/* Status components: use a full semantic treatment, not colour-only text. */
+html[data-noorpa-app] :is(
+  .status.good,.status.success,.status.completed,.status.complete,.status.active,
+  .badge.success,.badge.good,.badge.completed,.pill.good,.pill.success,
+  .chip.success,.tag.success,[data-status="success"],[data-status="completed"],[data-status="active"]
+){
+  color:var(--np-success)!important;background:var(--np-success-bg)!important;
+  border:1px solid var(--np-success-border)!important;
+}
+html[data-noorpa-app] :is(
+  .status.error,.status.failed,.status.failure,.status.danger,.status.critical,
+  .badge.error,.badge.failed,.badge.danger,.badge.critical,.pill.error,.pill.failed,
+  .chip.error,.tag.error,[data-status="error"],[data-status="failed"],[data-status="rejected"],[data-status="critical"]
+){
+  color:var(--np-danger)!important;background:var(--np-danger-bg)!important;
+  border:1px solid var(--np-danger-border)!important;
+}
+html[data-noorpa-app] :is(
+  .status.warn,.status.warning,.status.partial,.status.attention,.status.overdue,
+  .badge.warn,.badge.warning,.badge.partial,.pill.warn,.pill.warning,.pill.partial,
+  .chip.warning,.tag.warning,[data-status="warning"],[data-status="partial"],[data-status="overdue"],[data-status="pending"]
+){
+  color:var(--np-warning)!important;background:var(--np-warning-bg)!important;
+  border:1px solid var(--np-warning-border)!important;
+}
+html[data-noorpa-app] :is(
+  .status.info,.status.processing,.status.progress,.status.in-progress,
+  .badge.info,.badge.processing,.badge.progress,.pill.info,.pill.processing,
+  .chip.info,.tag.info,[data-status="info"],[data-status="processing"],[data-status="in-progress"]
+){
+  color:var(--np-info)!important;background:var(--np-info-bg)!important;
+  border:1px solid var(--np-info-border)!important;
+}
+html[data-noorpa-app] :is(
+  .status.neutral,.status.draft,.status.inactive,.status.disabled,
+  .badge.neutral,.badge.draft,.badge.inactive,.pill.neutral,.pill.draft,
+  .chip.neutral,.tag.neutral,[data-status="draft"],[data-status="inactive"],[data-status="disabled"]
+){
+  color:var(--np-neutral)!important;background:var(--np-neutral-bg)!important;
+  border:1px solid var(--np-neutral-border)!important;
+}
+
+/* Reusable semantic utilities for future screens and dynamically-rendered records. */
+html[data-noorpa-app] .text-success{color:var(--np-success)!important}
+html[data-noorpa-app] .text-danger{color:var(--np-danger)!important}
+html[data-noorpa-app] .text-warning{color:var(--np-warning)!important}
+html[data-noorpa-app] .text-info{color:var(--np-info)!important}
+html[data-noorpa-app] .bg-success-subtle{background:var(--np-success-bg)!important}
+html[data-noorpa-app] .bg-danger-subtle{background:var(--np-danger-bg)!important}
+html[data-noorpa-app] .bg-warning-subtle{background:var(--np-warning-bg)!important}
+html[data-noorpa-app] .bg-info-subtle{background:var(--np-info-bg)!important}
+html[data-noorpa-app] .border-success{border-color:var(--np-success-border)!important}
+html[data-noorpa-app] .border-danger{border-color:var(--np-danger-border)!important}
+html[data-noorpa-app] .border-warning{border-color:var(--np-warning-border)!important}
+html[data-noorpa-app] .border-info{border-color:var(--np-info-border)!important}
+html[data-noorpa-app] :is(.status,.badge,.pill,[data-status]){
+  display:inline-flex;align-items:center;gap:.35em;max-width:100%;
+  border-radius:999px;padding:.28em .7em;font-size:.82em;font-weight:700;
+  line-height:1.35;vertical-align:middle;
+}
+html[data-noorpa-app] :is(.status,.badge,.pill,[data-status]) :is(svg,.icon){flex:none}
+html[data-noorpa-app] :is(.status,.badge,.pill,[data-status]):focus-visible{
+  outline:2px solid var(--np-accent)!important;outline-offset:2px;
+}
