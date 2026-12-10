@@ -556,7 +556,7 @@ html[data-noorpa-app="accounts"]{
 /* Status components: use a full semantic treatment, not colour-only text. */
 html[data-noorpa-app] :is(
   .status.good,.status.success,.status.completed,.status.complete,.status.active,
-  .badge.success,.badge.good,.badge.completed,.pill.good,.pill.success,
+  .badge.success,.badge.good,.badge.completed,.pill.good,.pill.success,.tag.ok,.tag.good,.tag.success,.tag.completed,
   .chip.success,.tag.success,[data-status="success"],[data-status="completed"],[data-status="active"]
 ){
   color:var(--np-success)!important;background:var(--np-success-bg)!important;
@@ -564,7 +564,7 @@ html[data-noorpa-app] :is(
 }
 html[data-noorpa-app] :is(
   .status.error,.status.failed,.status.failure,.status.danger,.status.critical,
-  .badge.error,.badge.failed,.badge.danger,.badge.critical,.pill.error,.pill.failed,
+  .badge.error,.badge.failed,.badge.danger,.badge.critical,.pill.error,.pill.failed,.tag.error,.tag.failed,.tag.danger,.tag.critical,
   .chip.error,.tag.error,[data-status="error"],[data-status="failed"],[data-status="rejected"],[data-status="critical"]
 ){
   color:var(--np-danger)!important;background:var(--np-danger-bg)!important;
@@ -572,7 +572,7 @@ html[data-noorpa-app] :is(
 }
 html[data-noorpa-app] :is(
   .status.warn,.status.warning,.status.partial,.status.attention,.status.overdue,
-  .badge.warn,.badge.warning,.badge.partial,.pill.warn,.pill.warning,.pill.partial,
+  .badge.warn,.badge.warning,.badge.partial,.pill.warn,.pill.warning,.pill.partial,.tag.warn,.tag.warning,.tag.partial,
   .chip.warning,.tag.warning,[data-status="warning"],[data-status="partial"],[data-status="overdue"],[data-status="pending"]
 ){
   color:var(--np-warning)!important;background:var(--np-warning-bg)!important;
@@ -589,7 +589,7 @@ html[data-noorpa-app] :is(
 html[data-noorpa-app] :is(
   .status.neutral,.status.draft,.status.inactive,.status.disabled,
   .badge.neutral,.badge.draft,.badge.inactive,.pill.neutral,.pill.draft,
-  .chip.neutral,.tag.neutral,[data-status="draft"],[data-status="inactive"],[data-status="disabled"]
+  .chip.neutral,.tag.neutral,.tag.draft,.tag.inactive,[data-status="draft"],[data-status="inactive"],[data-status="disabled"]
 ){
   color:var(--np-neutral)!important;background:var(--np-neutral-bg)!important;
   border:1px solid var(--np-neutral-border)!important;
@@ -608,13 +608,15 @@ html[data-noorpa-app] .border-success{border-color:var(--np-success-border)!impo
 html[data-noorpa-app] .border-danger{border-color:var(--np-danger-border)!important}
 html[data-noorpa-app] .border-warning{border-color:var(--np-warning-border)!important}
 html[data-noorpa-app] .border-info{border-color:var(--np-info-border)!important}
-html[data-noorpa-app] :is(.badge,.pill,[data-status]){
+html[data-noorpa-app] :is(.badge,.pill,.tag,[data-status]){
   display:inline-flex;align-items:center;gap:.35em;max-width:100%;
   border-radius:999px;padding:.28em .7em;font-size:.82em;font-weight:700;
   line-height:1.35;vertical-align:middle;
 }
 html[data-noorpa-app] .status{display:block;border-radius:10px;padding:12px 14px;line-height:1.5}
-html[data-noorpa-app] :is(.badge,.pill,[data-status]) :is(svg,.icon){flex:none}
-html[data-noorpa-app] :is(.badge,.pill,[data-status]):focus-visible{
+html[data-noorpa-app] :is(.badge,.pill,.tag,[data-status]) :is(svg,.icon){flex:none}
+html[data-noorpa-app] :is(.badge,.pill,.tag,[data-status]):focus-visible{
   outline:2px solid var(--np-accent)!important;outline-offset:2px;
 }
+
+html[data-noorpa-app] .tag{display:inline-flex;align-items:center;border-radius:999px;padding:.25em .65em;font-size:.82em;font-weight:700;line-height:1.35;background:var(--np-neutral-bg)!important;color:var(--np-neutral)!important;border:1px solid var(--np-neutral-border)!important}
