@@ -3162,4 +3162,48 @@ html[data-noorpa-app="accounts"] #workspace #mobileSectionPanel#mobileSectionPan
  }
 }
 </style>
+
+<style id="noorpa-accounts-header-controls-final">
+/* Keep the hamburger in the action row so it cannot cover Account options. */
+html[data-noorpa-app="accounts"] #workspace>header>.headright{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:flex-end!important;gap:8px!important
+}
+html[data-noorpa-app="accounts"] #workspace #mobileSectionMenu#mobileSectionMenu{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;inset:auto!important;z-index:181!important;
+ flex:0 0 40px!important;width:40px!important;height:40px!important;overflow:visible!important;
+ margin:0!important;padding:0!important
+}
+html[data-noorpa-app="accounts"] #workspace #sectionMenuToggle#sectionMenuToggle{
+ display:grid!important;place-items:center!important;position:relative!important;
+ width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+ margin:0!important;padding:0!important;border-radius:11px!important;
+ background:#122b49!important;color:#eaf4ff!important;border:1px solid #34516f!important;cursor:pointer!important
+}
+html[data-noorpa-app="accounts"] #workspace #mobileSectionPanel#mobileSectionPanel{
+ display:none!important;position:absolute!important;inset:calc(100% + 8px) 0 auto auto!important;
+ z-index:190!important;width:min(280px,calc(100vw - 20px))!important;max-height:min(70dvh,480px)!important;
+ overflow-y:auto!important;padding:7px!important;border:1px solid #315575!important;
+ border-radius:13px!important;background:#102541!important;color:#f4f8ff!important;
+ box-shadow:0 16px 42px #0009!important
+}
+html[data-noorpa-app="accounts"] #workspace #mobileSectionPanel#mobileSectionPanel.open{
+ display:grid!important;gap:4px!important
+}
+html[data-noorpa-app="accounts"] #workspace #mobileSectionPanel#mobileSectionPanel button{
+ display:block!important;width:100%!important;min-height:42px!important;padding:10px 12px!important;
+ border:0!important;border-radius:8px!important;background:transparent!important;color:#eef5ff!important;
+ text-align:left!important;font-size:13px!important;cursor:pointer!important
+}
+html[data-noorpa-app="accounts"] #workspace #mobileSectionPanel#mobileSectionPanel button:hover,
+html[data-noorpa-app="accounts"] #workspace #mobileSectionPanel#mobileSectionPanel button.active{
+ background:#214665!important;color:#75e1ee!important
+}
+@media(max-width:700px){
+ html[data-noorpa-app="accounts"] #workspace #mobileSectionMenu#mobileSectionMenu{
+  position:relative!important;inset:auto!important
+ }
+}
+</style>
 </body></html>
