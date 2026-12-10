@@ -1,11 +1,11 @@
 document.addEventListener('DOMContentLoaded',()=>{
  const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav-links');
  if(toggle&&nav)toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰';});
- const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();
- const button=document.querySelector('.theme-toggle'),root=document.documentElement;
- let saved=null;try{saved=localStorage.getItem('noorpa-theme')}catch(e){}
- const prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
- const apply=theme=>{root.dataset.theme=theme;const dark=theme==='dark';if(button){button.setAttribute('aria-pressed',String(dark));button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');button.setAttribute('title',dark?'Switch to light mode':'Switch to dark mode');const icon=button.querySelector('.theme-icon');if(icon)icon.textContent=dark?'☀':'☾';}document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#071321':'#06182b');};
- apply(saved||(prefersDark?'dark':'light'));
- if(button)button.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('noorpa-theme',next)}catch(e){}apply(next)});
+ const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
+ const launcher=document.getElementById('hubLauncher'),popup=document.getElementById('hubPopover'),close=document.getElementById('hubClose');
+ const setPopup=open=>{if(!popup||!launcher)return;popup.hidden=!open;launcher.setAttribute('aria-expanded',String(open));if(open)close?.focus();else launcher.focus();};
+ launcher?.addEventListener('click',()=>setPopup(popup.hidden));
+ close?.addEventListener('click',()=>setPopup(false));
+ popup?.addEventListener('click',e=>{if(e.target===popup)setPopup(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popup&&!popup.hidden)setPopup(false)});
 });
