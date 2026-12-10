@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061521">
+<title>NOORPA | Marine Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#061521;--panel:#0b2231;--line:#1b4051;--cyan:#42d7e6;--muted:#9bb4c1;--white:#eef8fb}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#12394a 0%,#081d2b 44%,var(--bg) 100%);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:28px}
+main{width:min(920px,100%)}header{text-align:center;margin-bottom:42px}.brand-logo{display:block;width:min(250px,70vw);max-height:76px;object-fit:contain;margin:0 auto 12px}.tag{font-size:12px;letter-spacing:.25em;color:#86a9b8;text-transform:uppercase}
+h1{font-size:clamp(24px,4vw,34px);font-weight:500;text-align:center;margin:0 0 12px}.intro{text-align:center;color:var(--muted);margin:0 auto 34px;line-height:1.6;max-width:570px}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.app{display:flex;flex-direction:column;min-height:255px;padding:26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(17,49,67,.96),rgba(8,29,43,.96));box-shadow:0 18px 50px #0003;text-decoration:none;color:inherit;transition:transform .18s,border-color .18s}.app:hover,.app:focus-visible{transform:translateY(-3px);border-color:var(--cyan);outline:none}.icon{width:48px;height:48px;border-radius:15px;background:#10384a;color:var(--cyan);display:grid;place-items:center;font-size:24px;margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase;margin:0 0 9px}.app h2{font-size:24px;font-weight:550;margin:0 0 10px}.app p{color:var(--muted);line-height:1.55;margin:0 0 26px}.go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #244657;padding-top:17px;color:#dffaff;font-weight:600}.arrow{color:var(--cyan);font-size:22px}footer{text-align:center;color:#6f8e9d;font-size:12px;margin-top:34px;letter-spacing:.08em}
+@media(max-width:640px){body{padding:24px 16px}.apps{grid-template-columns:1fr}.app{min-height:220px;padding:22px}header{margin-bottom:32px}}
+
+/* Responsive mobile layout */
+html,body{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{min-height:100svh;padding:clamp(14px,4vw,28px);padding-left:max(clamp(14px,4vw,28px),env(safe-area-inset-left));padding-right:max(clamp(14px,4vw,28px),env(safe-area-inset-right))}
+main{width:min(920px,100%);min-width:0}
+.brand-logo{width:min(250px,72vw);max-height:76px}
+.app{min-width:0;min-height:230px;padding:clamp(18px,3vw,26px)}
+.app h2{font-size:clamp(20px,3vw,24px)}
+a.app{min-height:44px;-webkit-tap-highlight-color:transparent}
+@media(max-width:640px){
+ body{align-items:flex-start;padding-top:max(22px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom))}
+ header{margin-bottom:26px}
+ .brand-logo{width:min(220px,68vw);max-height:68px}
+ .tag{font-size:10px;letter-spacing:.18em;line-height:1.5}
+ h1{font-size:clamp(24px,7vw,32px)}
+ .intro{font-size:14px;margin-bottom:24px}
+ .apps{grid-template-columns:minmax(0,1fr);gap:12px}
+ .app{min-height:0;padding:20px;border-radius:17px}
+ .icon{width:44px;height:44px;margin-bottom:15px}
+ .app p:not(.eyebrow){margin-bottom:18px}
+ footer{font-size:10px;line-height:1.6;margin-top:24px}
+}
+@media(max-width:640px) and (orientation:landscape){
+ body{align-items:flex-start;padding:14px 20px}
+ header{margin-bottom:18px}
+ .brand-logo{max-height:52px;margin-bottom:7px}
+ .intro{margin-bottom:18px}
+ .apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .app{min-height:190px;padding:16px}
+ .icon{margin-bottom:12px}
+}
+@media(max-width:360px){.app{padding:17px}.app h2{font-size:19px}.tag{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header><img class="brand-logo" src="https://www.noorpa.com/assets/images/noorpa-full-logo.webp" alt="NOORPA Private Limited"><div class="tag">Marine Intelligence Ecosystem</div></header>
+<h1>Welcome to NOORPA</h1>
+<p class="intro">Choose the workspace you want to open. Each option takes you directly to its existing application.</p>
+<section class="apps" aria-label="NOORPA applications">
+<a class="app" href="/hub/accounts/" >
+<div class="icon" aria-hidden="true">▦</div><p class="eyebrow">Business workspace</p><h2>NOORPA Accounts</h2><p>Open your accounts and business operations workspace.</p><div class="go"><span>Open Accounts</span><span class="arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="app" href="/hub/labs/" target="_blank" rel="noopener noreferrer">
+<div class="icon" aria-hidden="true">⌁</div><p class="eyebrow">Marine intelligence</p><h2>NOORPA Labs</h2><p>Open PFZ Lab for ocean observations and fishing-zone research.</p><div class="go"><span>Open Labs</span><span class="arrow" aria-hidden="true">↗</span></div>
+</a>
+</section>
+<footer>NOORPA PRIVATE LIMITED · MARINE TECHNOLOGY</footer>
+</main>
+</body>
+</html>
