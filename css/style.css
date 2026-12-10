@@ -306,3 +306,8 @@ html[data-noorpa-app="corporate"] :is(.table-wrap,.tablewrap,.table-responsive){
  html[data-noorpa-app="corporate"] .hero{min-height:0}
  html[data-noorpa-app="corporate"] .hero-content{padding-block:28px}
 }
+
+@media(min-width:901px) and (max-width:1100px){
+ html[data-noorpa-app="corporate"] main,
+ html[data-noorpa-app="corporate"] .site-footer{margin-left:248px!important}
+}
