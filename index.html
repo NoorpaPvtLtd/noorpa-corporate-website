@@ -106,6 +106,42 @@ html[data-noorpa-app="corporate"] body main section.hero .hero-content .eyebrow{
 html[data-noorpa-app="corporate"] body main section.hero .hero-content p{color:#e0e8f7!important;opacity:1!important;-webkit-text-fill-color:#e0e8f7!important}
 html[data-noorpa-app="corporate"] body main section.hero .hero-content h1{font-weight:780!important;text-shadow:0 2px 22px #02081755!important}
 html[data-noorpa-app="corporate"] body main section.hero .hero-content .hero-actions .btn{color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+/* Enlarged NOORPA workspace popup — centered logo, no Hub title */
+#hubPopover{
+ position:fixed!important;left:calc(50% + 124px)!important;top:50%!important;right:auto!important;
+ transform:translate(-50%,-50%)!important;width:min(1000px,calc(100vw - 300px))!important;
+ min-height:520px!important;padding:42px 48px 48px!important;border-radius:24px!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ box-shadow:0 36px 110px #000d!important;
+}
+#hubPopover[hidden]{display:none!important}
+#hubPopover .hub-head{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0 0 26px!important;min-height:150px!important}
+#hubPopover .hub-brand{width:220px!important;height:120px!important;max-width:70%!important;object-fit:contain!important}
+#hubPopover .hub-close{position:absolute!important;right:0!important;top:0!important;width:48px!important;height:48px!important;font-size:28px!important}
+#hubPopover .hub-prompt{margin:0 0 28px!important;text-align:center!important;font-size:24px!important;font-weight:600!important;color:#eaf1ff!important}
+#hubPopover .hub-apps{grid-template-columns:1fr 1fr!important;gap:24px!important}
+#hubPopover .hub-app-link{grid-template-columns:76px 1fr 32px!important;gap:20px!important;min-height:180px!important;padding:28px!important;border-radius:18px!important}
+#hubPopover .hub-app-icon{width:68px!important;height:68px!important;font-size:32px!important;border-radius:15px!important}
+#hubPopover .hub-app-link b{font-size:21px!important;line-height:1.35!important}
+#hubPopover .hub-app-link small{font-size:16px!important;line-height:1.5!important;margin-top:8px!important}
+#hubPopover .hub-app-link .arrow{font-size:30px!important}
+@media(max-width:900px){
+ #hubPopover{left:50%!important;top:50%!important;width:min(760px,calc(100vw - 36px))!important;min-height:0!important;padding:32px!important}
+}
+@media(max-width:600px){
+ #hubPopover{width:calc(100vw - 24px)!important;padding:22px!important}
+ #hubPopover .hub-head{min-height:112px!important;margin-bottom:18px!important}
+ #hubPopover .hub-brand{width:170px!important;height:92px!important}
+ #hubPopover .hub-close{width:40px!important;height:40px!important}
+ #hubPopover .hub-prompt{font-size:19px!important;margin-bottom:18px!important}
+ #hubPopover .hub-apps{grid-template-columns:1fr!important;gap:12px!important}
+ #hubPopover .hub-app-link{grid-template-columns:54px 1fr 24px!important;min-height:112px!important;padding:16px!important;gap:14px!important}
+ #hubPopover .hub-app-icon{width:52px!important;height:52px!important;font-size:25px!important}
+ #hubPopover .hub-app-link b{font-size:17px!important}
+ #hubPopover .hub-app-link small{font-size:13px!important}
+ #hubPopover .hub-app-link .arrow{font-size:23px!important}
+}
 </style></head><body>
 <header class="site-header"><div class="container nav">
 <a class="brand" href="index.html"><img src="assets/images/noorpa-full-logo.webp" alt="NOORPA Private Limited"></a>
