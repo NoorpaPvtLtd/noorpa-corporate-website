@@ -10,14 +10,19 @@
 <header class="site-header"><div class="container nav">
 <a class="brand" href="index.html"><img src="assets/images/noorpa-full-logo.webp" alt="NOORPA Private Limited"></a>
 <nav class="nav-links" aria-label="Main navigation"><a href="index.html" class="">Home</a><a href="about.html" class="">About Us</a><a href="harbourpro.html" class="">HarbourPro</a><a href="ocean-intelligence.html" class="active">Ocean Intelligence</a><a href="technology.html" class="">Technology</a><a href="team.html" class="">Our Team</a><a href="contact.html" class="">Contact Us</a></nav><div class="nav-actions" aria-label="Account and display settings">
-<a class="account-icon" href="/hub/" aria-label="Open NOORPA Hub" title="NOORPA Hub">
-<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"></circle><path d="M4.5 21v-1.8a7.5 7.5 0 0 1 15 0V21"></path></svg>
-</a>
-<button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+<button class="account-icon" id="hubLauncher" type="button" aria-label="Open NOORPA Hub" aria-haspopup="dialog" aria-expanded="false" title="NOORPA Hub"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></button>
 </div>
 
 <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 </div></header>
+<div id="hubPopover" role="dialog" aria-modal="true" aria-labelledby="hubTitle" hidden>
+ <div class="hub-head"><img class="hub-brand" src="/assets/images/noorpa-full-logo.webp" alt="NOORPA Private Limited"><button class="hub-close" id="hubClose" type="button" aria-label="Close NOORPA Hub">×</button></div>
+ <h2 id="hubTitle">NOORPA Hub</h2><p>Choose your workspace</p>
+ <div class="hub-apps">
+  <a class="hub-app-link" href="/hub/accounts/"><span class="hub-app-icon">▣</span><span><b>NOORPA Accounts</b><small>Business and financial operations</small></span><span class="arrow">→</span></a>
+  <a class="hub-app-link" href="/hub/labs/"><span class="hub-app-icon">≋</span><span><b>PFZ Labs</b><small>Marine data and fishing intelligence</small></span><span class="arrow">→</span></a>
+ </div>
+</div>
 <main>
 <section class="page-hero"><div class="container"><div class="breadcrumb">NOORPA / Ocean intelligence</div><div class="eyebrow">Ocean data & research</div><h1>Understand the ocean.<br>Explore new possibilities.</h1><p>NOORPA is developing an ocean intelligence direction focused on satellite-derived parameters, oceanographic information and potential fishing-zone analysis.</p></div></section>
 <section class="section"><div class="container"><div class="section-head"><div class="kicker">Data dimensions</div><h2>Multiple signals. A broader ocean picture.</h2><p>Ocean intelligence combines different data sources. No single parameter independently guarantees fish presence or catch outcomes.</p></div><div class="grid"><article class="card"><h3>Sea Surface Temperature</h3><p>Study thermal fronts, gradients and changing surface conditions.</p></article><article class="card"><h3>Chlorophyll-a</h3><p>Explore a satellite-derived indicator associated with ocean productivity.</p></article><article class="card"><h3>Ocean currents</h3><p>Examine current velocity and direction as part of ocean-condition analysis.</p></article><article class="card"><h3>Sea Surface Height Anomaly</h3><p>Include sea-surface height patterns as an additional oceanographic signal.</p></article><article class="card"><h3>Historical fishing observations</h3><p>Use available trip and catch observations to help evaluate patterns.</p></article><article class="card"><h3>Potential Fishing Zone analysis</h3><p>Combine relevant datasets and validation methods to investigate potential fishing areas.</p></article></div></div></section>
