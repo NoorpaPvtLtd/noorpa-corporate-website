@@ -11,6 +11,6 @@ document.addEventListener('DOMContentLoaded',()=>{
  launcher?.addEventListener('click',()=>setPopup(popup.hidden));
  close?.addEventListener('click',()=>setPopup(false));
  popup?.addEventListener('click',e=>{if(e.target===popup)setPopup(false)});
- window.addEventListener('message',e=>{if(!frame||!popup||popup.hidden||e.source!==frame.contentWindow||e.data?.type!=='noorpa:workspace-authenticated')return;const allowed={'https://noorpa-accounts.pages.dev':'accounts','https://noorpa-pfz-lab.pages.dev':'labs'};const app=allowed[e.origin];if(!app||e.data.app!==app)return;popup.classList.remove('is-login');popup.classList.add('is-dashboard');if(loginTitle)loginTitle.textContent=app==='accounts'?'NOORPA Accounts Dashboard':'PFZ Labs Dashboard';if(back)back.textContent='← Back to workspaces';});
+ window.addEventListener('message',e=>{if(!frame||!popup||popup.hidden||e.source!==frame.contentWindow||e.data?.type!=='noorpa:workspace-authenticated')return;const destinations={'https://noorpa-accounts.pages.dev':{accounts:'https://noorpa-accounts.pages.dev/'},'https://noorpa-pfz-lab.pages.dev':{labs:'https://noorpa-pfz-lab.pages.dev/'}};const dest=destinations[e.origin]?.[e.data.app];if(dest)location.assign(dest);});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popup&&!popup.hidden)setPopup(false)});
 });
