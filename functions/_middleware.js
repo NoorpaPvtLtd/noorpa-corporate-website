@@ -1,6 +1,6 @@
 const APPS = [
   { prefix: "/hub/accounts", origin: "https://noorpa-accounts.vercel.app" },
-  { prefix: "/hub/labs", origin: "https://noorpa-pfz-lab.vercel.app" },
+  { prefix: "/hub/labs", origin: "https://noorpa-pfz-lab.pages.dev" },
 ];
 
 export async function onRequest({ request, next }) {
