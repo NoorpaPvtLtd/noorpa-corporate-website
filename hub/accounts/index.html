@@ -3335,6 +3335,6 @@ html[data-noorpa-app="accounts"] #workspace>header>.headright .profile-menu{
 </style>
 
 <script id="noorpa-section-disclosure-sync">
-(()=>{const menu=document.getElementById('mobileSectionMenu'),panel=document.getElementById('mobileSectionPanel'),toggle=document.getElementById('sectionMenuToggle');if(!menu||!panel||!toggle)return;const sync=()=>{panel.classList.toggle('open',menu.open);toggle.setAttribute('aria-expanded',String(menu.open));};menu.addEventListener('toggle',sync);sync();})();
+(()=>{const menu=document.getElementById('mobileSectionMenu'),panel=document.getElementById('mobileSectionPanel'),toggle=document.getElementById('sectionMenuToggle');if(!menu||!panel||!toggle)return;const sync=()=>{panel.classList.toggle('open',menu.open);toggle.setAttribute('aria-expanded',String(menu.open));};menu.addEventListener('toggle',sync);toggle.addEventListener('click',event=>{event.preventDefault();menu.open=!menu.open;sync();});sync();})();
 </script>
 </body></html>
