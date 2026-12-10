@@ -151,20 +151,20 @@ html[data-noorpa-app="corporate"] body main section.hero .hero-content .hero-act
 </style>
 <style id="noorpa-hub-inline-login">
 /* Compact workspace login: selection and login share one uncluttered modal */
-#hubPopover.is-login{width:min(480px,calc(100vw - 28px))!important;max-height:calc(100svh - 28px)!important;min-height:0!important;padding:18px!important;display:block!important;overflow:hidden!important}
-#hubPopover.is-login .hub-head{min-height:0!important;height:42px!important;margin:0 0 10px!important;display:flex!important;align-items:center!important;justify-content:flex-end!important}
+#hubPopover.is-login{width:min(500px,calc(100vw - 28px))!important;max-height:calc(100svh - 28px)!important;min-height:0!important;padding:16px!important;display:block!important;overflow-y:auto!important;overflow-x:hidden!important}
+#hubPopover.is-login .hub-head{min-height:0!important;height:34px!important;margin:0 0 8px!important;display:flex!important;align-items:center!important;justify-content:flex-end!important}
 #hubPopover.is-login .hub-brand{display:none!important}
 #hubPopover.is-login .hub-prompt{display:none!important}
 #hubLoginView{width:100%!important}
 #hubLoginView[hidden],#hubPopover .hub-apps[hidden]{display:none!important}
-.hub-login-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;color:#eaf3ff;font-size:13px;font-weight:700}
+.hub-login-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;color:#eaf3ff;font-size:13px;font-weight:700}
 #hubLoginBack{border:1px solid #345474;background:#112b47;color:#eaf5ff;border-radius:8px;padding:8px 11px;font-size:12px;cursor:pointer}
-#hubLoginFrame{display:block;width:100%;height:440px;border:0;border-radius:10px;background:#071429;overflow:hidden}
+#hubLoginFrame{display:block;width:100%;height:540px;border:0;border-radius:10px;background:#071429;overflow:hidden}
 #hubPopover.is-login .hub-close{width:34px!important;height:34px!important;font-size:20px!important}
 @media(max-width:600px){
  #hubPopover.is-login{width:calc(100vw - 20px)!important;padding:12px!important}
- #hubPopover.is-login .hub-head{height:34px!important}
- #hubLoginFrame{height:min(440px,calc(100svh - 150px))!important;min-height:330px}
+ #hubPopover.is-login .hub-head{height:30px!important}
+ #hubLoginFrame{height:min(540px,calc(100svh - 130px))!important;min-height:420px}
  .hub-login-toolbar{font-size:12px}
 }
 </style>
