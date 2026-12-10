@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NOORPA | Marine Technology & Ocean Intelligence</title><meta name="description" content="NOORPA Private Limited develops digital solutions for maritime, fishing and ocean industries.">
 <meta name="theme-color" content="#06182b">
-<link rel="icon" type="image/png" sizes="any" href="/assets/images/noorpa-official-logo.png?v=20261209-2"><link rel="shortcut icon" type="image/png" href="/assets/images/noorpa-official-logo.png?v=20261209-2"><link rel="apple-touch-icon" href="/assets/images/noorpa-official-logo.png?v=20261209-2"><link rel="stylesheet" href="css/style.css?v=20261209-3">
+<link rel="icon" type="image/png" sizes="any" href="/assets/images/noorpa-official-logo.png?v=20261209-2"><link rel="shortcut icon" type="image/png" href="/assets/images/noorpa-official-logo.png?v=20261209-2"><link rel="apple-touch-icon" href="/assets/images/noorpa-official-logo.png?v=20261209-2"><link rel="stylesheet" href="css/style.css?v=20261210-contrast1">
 
 <link rel="stylesheet" href="/noorpa-design-system.css?v=4">
 <style id="noorpa-dashboard-design">
@@ -76,6 +76,26 @@ main{margin-left:248px!important;min-width:0!important}
 }
 @media(max-width:430px){#hubPopover .hub-apps{grid-template-columns:1fr}#hubPopover{padding:17px!important}}
 @media(orientation:landscape) and (max-height:600px) and (max-width:950px){.site-header .nav{min-height:54px!important}.brand img{height:40px!important;width:105px!important}.hero{min-height:350px!important}.hero-content{padding:35px 0!important}}
+
+/* Contrast hotfix: force all corporate sections to use the approved dark surfaces */
+html[data-noorpa-app="corporate"] body main .section,
+html[data-noorpa-app="corporate"] body main .section.alt,
+html[data-noorpa-app="corporate"] body main .section.dark{background:#08132b!important;color:#f4f6ff!important}
+html[data-noorpa-app="corporate"] body main .section.alt{background:#0b1934!important}
+html[data-noorpa-app="corporate"] body main .section :is(h1,h2,h3,h4,strong,b){color:#f4f6ff!important}
+html[data-noorpa-app="corporate"] body main .section :is(p,li,span){color:#b8c5df!important}
+html[data-noorpa-app="corporate"] body main .section .section-head .kicker,
+html[data-noorpa-app="corporate"] body main .section .kicker{color:#40d7f0!important}
+html[data-noorpa-app="corporate"] body main .section .card,
+html[data-noorpa-app="corporate"] body main .section article.card{background:linear-gradient(145deg,#111f40,#0b1731)!important;background-color:#111f40!important;border:1px solid #2b3c68!important;color:#f4f6ff!important;box-shadow:0 14px 35px #0005!important}
+html[data-noorpa-app="corporate"] body main .section .card :is(h1,h2,h3,h4,strong,b){color:#f4f6ff!important}
+html[data-noorpa-app="corporate"] body main .section .card :is(p,small,span){color:#c1cce0!important}
+html[data-noorpa-app="corporate"] body main .section .card .card-icon{background:#24204c!important;color:#bba8ff!important}
+html[data-noorpa-app="corporate"] body main .section .visual-panel{background:radial-gradient(circle at 70% 30%,#27d5ed22,transparent 32%),linear-gradient(145deg,#12294e,#08162e)!important;background-color:#12294e!important;border:1px solid #2b3c68!important;color:#f4f6ff!important}
+html[data-noorpa-app="corporate"] body main .section .visual-panel :is(strong,b,span){color:#f4f6ff!important}
+html[data-noorpa-app="corporate"] body main .section .feature{background:#101d3b!important;border:1px solid #2b3c68!important;color:#f4f6ff!important}
+html[data-noorpa-app="corporate"] body main .section .feature :is(b,strong){color:#f4f6ff!important}
+html[data-noorpa-app="corporate"] body main .section .feature span{color:#b8c5df!important}
 </style></head><body>
 <header class="site-header"><div class="container nav">
 <a class="brand" href="index.html"><img src="assets/images/noorpa-full-logo.webp" alt="NOORPA Private Limited"></a>
