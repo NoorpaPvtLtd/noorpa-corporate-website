@@ -6,12 +6,12 @@ const APPS = [
 function rewriteHtml(html, prefix) {
   // Keep root-relative document resources and form targets inside the proxied app.
   html = html.replace(
-    /\\b(href|src|action|formaction|poster)=(["'])\\/(?!\\/)/gi,
+    /\b(href|src|action|formaction|poster)=(["'])\/(?!\/)/gi,
     (match, attr, quote) => `${attr}=${quote}${prefix}/`
   );
 
   // A base URL also keeps relative navigation and fetch() calls in the app namespace.
-  if (!/<base\\b/i.test(html)) {
+  if (!/<base\b/i.test(html)) {
     html = html.replace(/<head([^>]*)>/i, `<head$1><base href="${prefix}/">`);
   }
   return html;
