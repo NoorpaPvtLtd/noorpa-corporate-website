@@ -138,3 +138,45 @@ html[data-theme="dark"] .director-portrait{background-color:#000}
 html[data-theme="light"] .director-portrait{background-color:#fff}
 
 .footer-brand img{display:block;width:150px;max-width:100%;height:auto;object-fit:contain;object-position:left center}
+
+
+/* NOORPA x Positivus-inspired layout: light, left-led, calm and readable */
+:root{--page:#f7f6f2;--surface:#fff;--surface-soft:#eef3ef;--text:#203b35;--muted:#63766f;--line:#dce5df;--cyan:#648f83;--navy:#416e64;--shadow:0 12px 32px rgba(38,66,56,.08)}
+body{background:#f7f6f2;color:#203b35}
+.site-header{background:rgba(255,253,249,.96);border-bottom:1px solid #dce5df;box-shadow:0 3px 18px rgba(38,66,56,.05)}
+.nav{min-height:78px}
+.nav-links{color:#405b53}
+.nav-links a:hover,.nav-links a.active{color:#648f83}
+.account-icon{background:#648f83;color:#fffdf9;border-radius:10px}
+.menu-toggle{color:#416e64}
+.hero{min-height:560px;background:#f7f6f2;color:#203b35}
+.hero:after{background:linear-gradient(90deg,rgba(247,246,242,.98) 0%,rgba(247,246,242,.94) 45%,rgba(247,246,242,.2) 100%),radial-gradient(circle at 83% 45%,rgba(233,185,165,.32),transparent 24%),radial-gradient(circle at 76% 52%,rgba(100,143,131,.18),transparent 42%)}
+.hero-grid{right:4%;top:12%;width:42%;height:76%;opacity:.8;border:1px solid #648f8340;border-radius:48% 52% 40% 60%;background:radial-gradient(circle at 60% 40%,#dcebe4 0 10%,transparent 11%),radial-gradient(circle at 70% 56%,#f7e6dd 0 18%,transparent 19%),linear-gradient(135deg,transparent 42%,#648f8320 43% 44%,transparent 45%);transform:rotate(-9deg)}
+.hero-content{max-width:650px;padding:92px 0}
+.eyebrow,.kicker{color:#648f83}
+.hero h1{max-width:620px;color:#203b35;font-size:clamp(2.8rem,5.3vw,4.7rem);line-height:1.04}
+.hero p{max-width:560px;color:#63766f;font-size:1.08rem}
+.hero-note{color:#71847b}
+.btn{background:#648f83;color:#fffdf9;border-color:#648f83;border-radius:7px}
+.btn-outline{background:#fffdf9;color:#29413d;border-color:#29413d}
+.section,.section.alt,.section.dark{background:#f7f6f2;color:#203b35}
+.section.alt{background:#eef3ef}
+.section.dark{background:#e7efea;color:#203b35}
+.section-head h2,.split h2{color:#203b35}
+.section-head p,.split p{color:#63766f}
+.dark .section-head p,.dark p{color:#63766f}
+.card{background:#fff;border:1px solid #dce5df;box-shadow:0 10px 26px rgba(38,66,56,.06);border-radius:16px}
+.card h3{color:#203b35}.card p{color:#63766f}
+.card-icon{background:#dcebe4;color:#416e64;border-radius:10px}
+.feature{background:#fff;border-color:#dce5df}
+.feature b{color:#203b35}.feature span{color:#63766f}.tick{color:#648f83}
+.visual-panel{background:linear-gradient(145deg,#dcebe4,#f7e6dd);color:#29413d;border:1px solid #dce5df}
+.visual-panel:before,.visual-panel:after{border-color:#648f8350}
+.cta-band{background:#dcebe4;color:#203b35}
+.cta-inner p{color:#63766f}
+.site-footer{background:#e8efea;color:#29413d;border-top:1px solid #dce5df}
+.site-footer p,.site-footer a{color:#63766f}.site-footer h4,.footer-brand{color:#29413d}
+.copyright{border-color:#d2ded6;color:#71847b}
+@media(max-width:1180px){.nav-links{background:#fffdf9;border-color:#dce5df;box-shadow:0 16px 28px rgba(38,66,56,.12)}.nav-links a{border-color:#e7ede8}.menu-toggle{color:#416e64}}
+@media(max-width:760px){.hero{padding:32px 0;min-height:0}.hero-content{padding:28px 0}.hero-grid{right:-20%;top:8%;width:70%;height:48%;opacity:.35}.hero h1{font-size:clamp(2.2rem,9vw,3.5rem)}}
+@media(orientation:landscape) and (max-height:600px) and (max-width:1180px){.hero{padding:20px 0}.hero-content{padding:16px 0}}
