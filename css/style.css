@@ -1,6 +1,6 @@
 /* NOORPA responsive corporate website — consolidated stylesheet */
-:root{color-scheme:light;--navy:#06182b;--navy-2:#0a2742;--cyan:#00c9df;--blue:#1478d4;--page:#fff;--surface:#fff;--surface-soft:#f4f8fb;--text:#102338;--muted:#607487;--line:#dce7ef;--header:rgba(5,21,38,.97);--header-text:#d6e3ee;--field:#fff;--field-line:#cbd9e4;--max:1180px;--shadow:0 12px 36px rgba(9,35,57,.07)}
-html[data-theme="dark"]{color-scheme:dark;--page:#071321;--surface:#0d2032;--surface-soft:#0a1b2b;--text:#e8f1f8;--muted:#a8bdcf;--line:#263d52;--header:rgba(3,13,24,.98);--header-text:#d6e3ee;--field:#10263a;--field-line:#345069;--shadow:0 12px 36px rgba(0,0,0,.18)}
+:root{color-scheme:light;--navy:#07182b;--navy-2:#0c2742;--cyan:#138c95;--blue:#287db4;--page:#f5f8fb;--surface:#fff;--surface-soft:#eef4f8;--text:#102338;--muted:#607487;--line:#dce7ef;--header:rgba(5,21,38,.97);--header-text:#eaf2f8;--field:#fff;--field-line:#cbd9e4;--max:1180px;--shadow:0 12px 36px rgba(9,35,57,.07)}
+html[data-theme="dark"]{color-scheme:dark;--page:#061321;--surface:#10283d;--surface-soft:#0b2033;--text:#eaf2f8;--muted:#a8bac9;--line:#29435a;--header:rgba(3,13,24,.98);--header-text:#eaf2f8;--field:#10283d;--field-line:#29435a;--shadow:0 14px 38px rgba(0,0,0,.22)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%;overflow-x:clip}
 body{margin:0;min-width:320px;width:100%;overflow-x:clip;background:var(--page);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;transition:background-color .2s ease,color .2s ease}
