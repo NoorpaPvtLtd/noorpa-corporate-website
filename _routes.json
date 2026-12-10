@@ -1,8 +1,6 @@
 {
   "version": 1,
   "include": [
-    "/hub/accounts",
-    "/hub/accounts/*",
     "/hub/labs",
     "/hub/labs/*"
   ],
