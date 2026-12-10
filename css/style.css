@@ -311,3 +311,15 @@ html[data-noorpa-app="corporate"] :is(.table-wrap,.tablewrap,.table-responsive){
  html[data-noorpa-app="corporate"] main,
  html[data-noorpa-app="corporate"] .site-footer{margin-left:248px!important}
 }
+
+/* NOORPA ecosystem-wide seamless border system: one restrained edge language. */
+html[data-noorpa-app] :is(.card,.panel,.feature-card,.service-card,.info-card,.team-card,.value-card,.visual-panel,.metric-card,.stat-card,.result-card,.data-card,.module-card,.tile){
+ border:1px solid color-mix(in srgb,var(--line,#29435a) 78%,transparent)!important;
+ border-radius:14px!important;box-shadow:0 8px 24px rgba(0,0,0,.10)!important
+}
+html[data-noorpa-app] :is(.section,.section-head,.section-title,.container,.grid,.split){outline:0!important}
+html[data-noorpa-app] :is(.table-wrap,.tablewrap,.table-responsive){border:1px solid color-mix(in srgb,var(--line,#29435a) 72%,transparent);border-radius:12px;overflow:auto}
+html[data-noorpa-app] :is(th,td){border-color:color-mix(in srgb,var(--line,#29435a) 68%,transparent)}
+html[data-noorpa-app] :is(input,select,textarea,button,a):focus-visible{outline:2px solid color-mix(in srgb,var(--cyan,#35c7d5) 70%,transparent);outline-offset:2px}
+html[data-noorpa-app] :is(.card,.panel,.feature-card,.service-card,.info-card,.team-card,.value-card,.visual-panel,.metric-card,.stat-card,.result-card,.data-card,.module-card,.tile):hover{border-color:color-mix(in srgb,var(--cyan,#35c7d5) 48%,var(--line,#29435a))!important}
+@media(max-width:700px){html[data-noorpa-app] :is(.card,.panel,.feature-card,.service-card,.info-card,.team-card,.value-card,.visual-panel,.metric-card,.stat-card,.result-card,.data-card,.module-card,.tile){border-radius:12px!important;box-shadow:0 4px 14px rgba(0,0,0,.08)!important}}
