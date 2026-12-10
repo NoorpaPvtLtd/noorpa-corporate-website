@@ -31,7 +31,54 @@
 @media(max-width:700px) and (orientation:landscape){.hub-popover{top:62px;max-height:calc(100svh - 74px);overflow:auto}}
 @media(prefers-reduced-motion:reduce){.hub-popover{animation:none}}
 </style>
-</head><body>
+<style>
+/* NOORPA calm unified palette — fixed theme, soft teal and peach */
+:root{
+ color-scheme:light;
+ --noorpa-bg:#f4f2ed;--noorpa-surface:#fffdf9;--noorpa-surface-2:#edf2ef;
+ --noorpa-ink:#29413d;--noorpa-muted:#788985;--noorpa-line:#dce5df;
+ --noorpa-teal:#648f83;--noorpa-teal-deep:#416e64;--noorpa-teal-soft:#dcebe4;
+ --noorpa-peach:#e9b9a5;--noorpa-peach-soft:#f7e6dd;--noorpa-shadow:0 10px 28px rgba(53,78,69,.08);
+}
+html{color-scheme:light;background:var(--noorpa-bg)}
+body{background:var(--noorpa-bg);color:var(--noorpa-ink)}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline-color:var(--noorpa-teal)}
+
+/* Fixed single theme overrides */
+:root{--bg:#f4f2ed;--ink:#29413d;--muted:#788985;--line:#dce5df;--navy:#416e64;--cyan:#648f83;--white:#fffdf9}
+body{background:#f4f2ed!important;color:#29413d!important}
+header{background:#e8efea!important;color:#29413d!important;border-color:#d5e1d9!important;box-shadow:0 4px 18px #354e450c!important}
+header .brand b,header .brand small,header .subbrand{color:#416e64!important}
+#login:not(.login-shell),.card,.panel,.dialog,.login:not(.login-shell){background:#fffdf9!important;border-color:#dce5df!important;color:#29413d!important;box-shadow:0 10px 28px #354e450d!important}
+aside{background:#edf2ef!important;border-color:#dce5df!important}
+nav button{color:#526d65!important}nav button.active,nav button:hover{background:#dcebe4!important;color:#416e64!important}
+button,.btn{background:#648f83!important;color:#fffdf9!important;border-color:#648f83!important}
+button.alt,button.secondary,button.light{background:#dcebe4!important;color:#416e64!important;border-color:#c9ddd2!important}
+button.del{background:#f7e6dd!important;color:#8b5b4c!important;border-color:#ecd0c3!important}
+input,select,textarea,.field{background:#fffdf9!important;color:#29413d!important;border-color:#d5e1d9!important}
+th{background:#edf2ef!important;color:#647a72!important}td{border-color:#dce5df!important}
+.tag,.pill{background:#dcebe4!important;color:#416e64!important}
+.tag.ok{background:#e3eee5!important;color:#4d7868!important}
+.notice{background:#f7e6dd!important;border-color:#ecd0c3!important;color:#805c4f!important}
+.bar{background:#e5eae5!important}.bar span{background:#648f83!important}
+#login.login-shell{background:radial-gradient(ellipse at 12% 12%,#dcebe4 0,transparent 36%),radial-gradient(ellipse at 89% 93%,#f7e6dd 0,transparent 38%),linear-gradient(135deg,#f4f2ed,#e9efea 58%,#f7eee8)!important;color:#29413d!important}
+#login.login-shell:before{border-color:#648f8330!important;box-shadow:0 0 0 30px #648f830b,0 0 0 72px #648f8308!important}
+#login.login-shell:after{background:linear-gradient(155deg,#648f8320,#e9b9a522 38%,transparent 69%)!important}
+.login-story h1,.login-card-heading h2,.login-card h2{color:#29413d!important}
+.login-story p,.login-card-heading p,.login-card>p{color:#71827b!important}
+.login-eyebrow,.eyebrow{color:#648f83!important}
+.login-custom-submessage,.login-brand-name{color:#416e64!important;text-shadow:none!important}
+.login-card{background:#fffdf9ed!important;border:1px solid #dce5df!important;box-shadow:0 20px 55px #354e4515!important}
+.login-card .field input,.login-card input{background:#f9faf6!important;color:#29413d!important;border-color:#d5e1d9!important}
+.login-card .loginbuttons #signin,.login-card #signin{background:#648f83!important;color:#fffdf9!important}
+.login-card .loginbuttons #signup{background:#f7e6dd!important;color:#805c4f!important;border-color:#ecd0c3!important}
+.login-card .foot,.login-foot{color:#788985!important}
+.hub-popover{background:#fffdf9!important;color:#29413d!important;border-color:#dce5df!important;box-shadow:0 20px 50px #354e4520!important}
+.hub-popover h2,.hub-app-link{color:#29413d!important}.hub-description,.hub-app-link small{color:#788985!important}
+.hub-app-link{background:#edf2ef!important;border-color:#dce5df!important}.hub-app-icon{background:#dcebe4!important;color:#416e64!important}
+.hub-popover-foot{border-color:#dce5df!important;color:#788985!important}
+@media(prefers-color-scheme:dark){html{color-scheme:light}body{background:#f4f2ed!important;color:#29413d!important}}
+</style></head><body>
 <header class="site-header"><div class="container nav">
 <a class="brand" href="index.html"><img src="assets/images/noorpa-full-logo.webp" alt="NOORPA Private Limited"></a>
 <nav class="nav-links" aria-label="Main navigation"><a href="index.html" class="active">Home</a><a href="about.html" class="">About Us</a><a href="harbourpro.html" class="">HarbourPro</a><a href="ocean-intelligence.html" class="">Ocean Intelligence</a><a href="technology.html" class="">Technology</a><a href="team.html" class="">Our Team</a><a href="contact.html" class="">Contact Us</a></nav><div class="nav-actions" aria-label="Account and display settings">
