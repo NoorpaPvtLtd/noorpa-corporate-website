@@ -3206,4 +3206,27 @@ html[data-noorpa-app="accounts"] #workspace #mobileSectionPanel#mobileSectionPan
  }
 }
 </style>
+
+<style id="noorpa-accounts-controls-no-overlap">
+/* Give Account options its own space and place the hamburger at the far edge. */
+@media(min-width:701px){
+ html[data-noorpa-app="accounts"] #workspace>header>.headright{
+  position:fixed!important;top:14px!important;right:70px!important;left:auto!important;bottom:auto!important;
+  width:auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:flex-end!important;gap:8px!important;z-index:170!important
+ }
+ html[data-noorpa-app="accounts"] #workspace #mobileSectionMenu#mobileSectionMenu{
+  position:fixed!important;top:14px!important;right:20px!important;left:auto!important;bottom:auto!important;
+  width:40px!important;height:40px!important;z-index:181!important
+ }
+}
+@media(max-width:700px){
+ html[data-noorpa-app="accounts"] #workspace>header>.headright{
+  position:static!important;inset:auto!important;display:flex!important
+ }
+ html[data-noorpa-app="accounts"] #workspace #mobileSectionMenu#mobileSectionMenu{
+  position:relative!important;inset:auto!important
+ }
+}
+</style>
 </body></html>
