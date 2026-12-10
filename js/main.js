@@ -11,6 +11,6 @@ document.addEventListener('DOMContentLoaded',()=>{
  launcher?.addEventListener('click',()=>setPopup(popup.hidden));
  close?.addEventListener('click',()=>setPopup(false));
  popup?.addEventListener('click',e=>{if(e.target===popup)setPopup(false)});
- window.addEventListener('message',e=>{if(!frame||!popup||popup.hidden||e.source!==frame.contentWindow||e.data?.type!=='noorpa:workspace-authenticated')return;const destinations={'https://noorpa-accounts.pages.dev':{accounts:'https://noorpa-accounts.pages.dev/'},'https://noorpa-pfz-lab.pages.dev':{labs:'https://noorpa-pfz-lab.pages.dev/'}};const dest=destinations[e.origin]?.[e.data.app];if(dest)location.assign(dest);});
+ window.addEventListener('message',e=>{if(!frame||!popup||popup.hidden||e.source!==frame.contentWindow||e.data?.type!=='noorpa:workspace-authenticated')return;const destinations={'https://noorpa-accounts.pages.dev':{accounts:'https://noorpa-accounts.pages.dev/'},'https://noorpa-pfz-lab.pages.dev':{labs:'https://noorpa-pfz-lab.pages.dev/'}};const dest=destinations[e.origin]?.[e.data.app],session=e.data.session;if(!dest||!session||typeof session.access_token!=='string'||typeof session.refresh_token!=='string')return;location.assign(dest+'#noorpa_session='+encodeURIComponent(JSON.stringify({access_token:session.access_token,refresh_token:session.refresh_token})));});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popup&&!popup.hidden)setPopup(false)});
 });
