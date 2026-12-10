@@ -118,6 +118,66 @@ main{margin-left:250px!important;min-width:0}
  .nav-links.open{display:flex!important}.nav-actions{margin:0 0 0 auto!important;padding:0!important;border:0!important}.menu-toggle{display:inline-flex!important;color:#e7efff!important}
  main{margin-left:0!important}.hub-popover{top:70px!important;left:auto!important;right:12px!important;width:min(370px,calc(100vw - 24px))!important}
 }
+</style><style>/* NOORPA FINAL POPUP AND COLOR ALIGNMENT */
+
+/* NOORPA unified dashboard palette — identical across all workspaces */
+:root{
+ color-scheme:dark;
+ --noorpa-bg:#080f24;--noorpa-sidebar:#080f24;--noorpa-panel:#101b38;--noorpa-panel-raised:#142342;
+ --noorpa-field:#0a142b;--noorpa-border:#26365a;--noorpa-accent:#29c9e8;--noorpa-accent-soft:#142b50;
+ --noorpa-text:#eef3ff;--noorpa-muted:#a7b5d0;--noorpa-positive:#35d69b;--noorpa-warning:#f2c879;--noorpa-danger:#ff8495;
+ --bg:#080f24;--page:#080f24;--panel:#101b38;--panel2:#142342;--surface:#101b38;--surface-soft:#0d1730;
+ --line:#26365a;--cyan:#29c9e8;--blue:#4b8cff;--muted:#a7b5d0;--txt:#eef3ff;--ink:#eef3ff;--navy:#101b38;--white:#eef3ff;
+ --green:#35d69b;--red:#ff8495;--shadow:0 16px 42px #0005;
+}
+html,body{color-scheme:dark!important;background:#080f24!important;color:#eef3ff!important}
+h1,h2,h3,h4{color:#f2f5ff}
+p,.muted,.note,.foot{color:#a7b5d0}
+header{background:linear-gradient(100deg,#080f24,#101d3b)!important;border-color:#26365a!important;color:#eef3ff!important}
+aside{background:#0b142b!important;border-color:#26365a!important}
+.card,.panel,.dialog,.login-card,.kpi,.app,.detail-field{background:#101b38!important;border-color:#26365a!important;color:#eef3ff!important;box-shadow:0 14px 40px #0005}
+input,select,textarea,.field{background:#0a142b!important;color:#eef3ff!important;border-color:#31466f!important}
+input::placeholder,textarea::placeholder{color:#8294b5!important}
+label,.field label{color:#c2cde2!important}
+button,.btn{background:#29c9e8!important;color:#07172a!important;border-color:#29c9e8!important}
+button.alt,button.secondary,button.light,.chart-mode-buttons button{background:#142b50!important;color:#dce9ff!important;border-color:#31466f!important}
+button.del{background:#3a1d36!important;color:#ff9aaa!important;border-color:#65334e!important}
+nav button{color:#a7b5d0!important}
+nav button.active,nav button:hover{background:#142b50!important;color:#fff!important}
+th{background:#14213e!important;color:#aebcda!important}td{border-color:#26365a!important}
+.tag,.pill{background:#172849!important;color:#cbd9f3!important}
+.tag.ok{background:#123d37!important;color:#58dfb1!important}
+.notice{background:#3a301b!important;border-color:#76602e!important;color:#f3d58b!important}
+.bar{background:#26365a!important}.bar span{background:#29c9e8!important}
+.eyebrow,.kicker,.hub-kicker{color:#29c9e8!important}
+#login.login-shell{background:radial-gradient(ellipse at 12% 12%,#173d70 0,transparent 36%),radial-gradient(ellipse at 89% 93%,#123b57 0,transparent 38%),linear-gradient(135deg,#080f24,#0d1b39 58%,#08142d)!important;color:#eef3ff!important}
+#login.login-shell:before{border-color:#29c9e840!important}
+.login-story h1,.login-card h2,.login-card-heading h2{color:#f2f5ff!important}
+.login-story p,.login-card-heading p,.login-card>p{color:#b4c3dc!important}
+.login-card{background:linear-gradient(150deg,#142342ed,#0b1630f5)!important;border:1px solid #31466f!important}
+.login-card input,.login-card .field input{background:#0a142b!important;color:#eef3ff!important;border-color:#31466f!important}
+.login-card #signin,.login-card .loginbuttons #signin{background:#29c9e8!important;color:#07172a!important}
+.login-card .loginbuttons #signup{background:#142b50!important;color:#dce9ff!important;border-color:#31466f!important}
+.login-card .foot,.login-foot{color:#9eafd0!important}
+.login-highlights span{background:#101b38!important;border-color:#26365a!important;color:#d8e4fa!important}
+.login-highlights i{background:#142b50!important;color:#29c9e8!important}
+@media(prefers-color-scheme:light){html{color-scheme:dark!important}body{background:#080f24!important;color:#eef3ff!important}}
+
+
+/* Hub launcher is a true anchored popup, not a separate navigation tab */
+#hubLauncher{position:relative;z-index:1302}
+#hubPopover[hidden]{display:none!important}
+#hubPopover{position:fixed!important;z-index:1301!important;top:18px!important;left:270px!important;right:auto!important;width:min(370px,calc(100vw - 290px))!important;max-height:calc(100svh - 36px)!important;overflow:auto!important;padding:20px!important;border:1px solid #31466f!important;border-radius:16px!important;background:#101b38!important;color:#eef3ff!important;box-shadow:0 24px 70px #0009!important}
+#hubPopover h2{color:#f2f5ff!important}
+#hubPopover .hub-kicker,#hubPopover .hub-arrow{color:#29c9e8!important}
+#hubPopover .hub-description,#hubPopover .hub-app-link small{color:#a7b5d0!important}
+#hubPopover .hub-app-link{background:#0b1630!important;border-color:#26365a!important;color:#eef3ff!important}
+#hubPopover .hub-app-link:hover{background:#142b50!important;border-color:#29c9e8!important}
+#hubPopover .hub-app-icon{background:#142b50!important;color:#29c9e8!important}
+#hubPopover .hub-close{background:#142b50!important;color:#dce9ff!important;border-color:#31466f!important}
+#hubPopover .hub-popover-foot{border-color:#26365a!important;color:#91a4c6!important}
+@media(max-width:760px){#hubPopover{top:72px!important;left:auto!important;right:12px!important;width:min(370px,calc(100vw - 24px))!important;max-height:calc(100svh - 84px)!important}}
+
 </style></head><body>
 <header class="site-header"><div class="container nav">
 <a class="brand" href="index.html"><img src="assets/images/noorpa-full-logo.webp" alt="NOORPA Private Limited"></a>
