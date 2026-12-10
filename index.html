@@ -167,6 +167,13 @@ html[data-noorpa-app="corporate"] body main section.hero .hero-content .hero-act
  #hubLoginFrame{height:min(620px,calc(100svh - 150px))!important;min-height:420px}
  .hub-login-toolbar{font-size:12px}
 }
+
+/* Expanded authenticated workspace view inside the Hub modal */
+#hubPopover.is-dashboard{left:50%!important;top:50%!important;right:auto!important;transform:translate(-50%,-50%)!important;width:min(1440px,calc(100vw - 32px))!important;max-height:calc(100svh - 32px)!important;padding:14px!important;overflow:hidden!important}
+#hubPopover.is-dashboard .hub-head{height:28px!important;margin:0 0 8px!important;justify-content:flex-end!important}
+#hubPopover.is-dashboard .hub-brand,#hubPopover.is-dashboard .hub-prompt{display:none!important}
+#hubPopover.is-dashboard #hubLoginFrame{height:min(80svh,840px)!important;min-height:560px!important;border-radius:10px!important}
+@media(max-width:700px){#hubPopover.is-dashboard{width:calc(100vw - 16px)!important;max-height:calc(100svh - 16px)!important;padding:8px!important}#hubPopover.is-dashboard #hubLoginFrame{height:calc(100svh - 110px)!important;min-height:360px!important}}
 </style>
 <style id="noorpa-hub-hidden-state-fix">#hubPopover .hub-apps[hidden],#hubLoginView[hidden]{display:none!important}</style>
 </head><body>
