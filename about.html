@@ -10,14 +10,19 @@
 <header class="site-header"><div class="container nav">
 <a class="brand" href="index.html"><img src="assets/images/noorpa-full-logo.webp" alt="NOORPA Private Limited"></a>
 <nav class="nav-links" aria-label="Main navigation"><a href="index.html" class="">Home</a><a href="about.html" class="active">About Us</a><a href="harbourpro.html" class="">HarbourPro</a><a href="ocean-intelligence.html" class="">Ocean Intelligence</a><a href="technology.html" class="">Technology</a><a href="team.html" class="">Our Team</a><a href="contact.html" class="">Contact Us</a></nav><div class="nav-actions" aria-label="Account and display settings">
-<a class="account-icon" href="/hub/" aria-label="Open NOORPA Hub" title="NOORPA Hub">
-<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"></circle><path d="M4.5 21v-1.8a7.5 7.5 0 0 1 15 0V21"></path></svg>
-</a>
-<button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
+<button class="account-icon" id="hubLauncher" type="button" aria-label="Open NOORPA Hub" aria-haspopup="dialog" aria-expanded="false" title="NOORPA Hub"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></button>
 </div>
 
 <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 </div></header>
+<div id="hubPopover" role="dialog" aria-modal="true" aria-labelledby="hubTitle" hidden>
+ <div class="hub-head"><img class="hub-brand" src="/assets/images/noorpa-full-logo.webp" alt="NOORPA Private Limited"><button class="hub-close" id="hubClose" type="button" aria-label="Close NOORPA Hub">×</button></div>
+ <h2 id="hubTitle">NOORPA Hub</h2><p>Choose your workspace</p>
+ <div class="hub-apps">
+  <a class="hub-app-link" href="/hub/accounts/"><span class="hub-app-icon">▣</span><span><b>NOORPA Accounts</b><small>Business and financial operations</small></span><span class="arrow">→</span></a>
+  <a class="hub-app-link" href="/hub/labs/"><span class="hub-app-icon">≋</span><span><b>PFZ Labs</b><small>Marine data and fishing intelligence</small></span><span class="arrow">→</span></a>
+ </div>
+</div>
 <main>
 <section class="page-hero"><div class="container"><div class="breadcrumb">NOORPA / About us</div><div class="eyebrow">Who we are</div><h1>Maritime understanding.<br>Digital possibilities.</h1><p>NOORPA Private Limited is a technology company focused on digital solutions for maritime, fishing and ocean-related industries.</p></div></section>
 <section class="section"><div class="container split"><div><div class="kicker">Our story</div><h2>Built from a maritime perspective.</h2><p>Founded by professionals with marine engineering backgrounds, NOORPA is shaped by an understanding of practical challenges in marine environments. We aim to connect that experience with modern software, data and connected technologies.</p><p>Our focus is on creating useful, accessible tools that help people work with vessel information, fishing activity and ocean data.</p></div><div class="visual-panel"><strong>Practical technology for a connected maritime world.</strong></div></div></section>
