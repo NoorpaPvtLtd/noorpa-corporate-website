@@ -1,4 +1,0 @@
-# Keep the corporate website on the apex domain and proxy Hub paths to its existing Pages app.
-/hub https://noorpa-hub.pages.dev/ 200
-/hub/ https://noorpa-hub.pages.dev/ 200
-/hub/* https://noorpa-hub.pages.dev/ 200
