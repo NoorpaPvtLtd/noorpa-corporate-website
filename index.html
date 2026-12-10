@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#06182b">
 <link rel="icon" type="image/png" sizes="any" href="/assets/images/noorpa-official-logo.png?v=20261209-2"><link rel="shortcut icon" type="image/png" href="/assets/images/noorpa-official-logo.png?v=20261209-2"><link rel="apple-touch-icon" href="/assets/images/noorpa-official-logo.png?v=20261209-2"><link rel="stylesheet" href="css/style.css?v=20261210-contrast1">
 
-<link rel="stylesheet" href="/noorpa-design-system.css?v=6">
+<link rel="stylesheet" href="/noorpa-design-system.css?v=7">
 <style id="noorpa-dashboard-design">
 /* NOORPA unified dashboard — production visual system */
 :root{color-scheme:dark;--nd-bg:#050d20;--nd-sidebar:#061126;--nd-panel:#101d3b;--nd-panel2:#14264a;--nd-border:#2b3c68;--nd-text:#f4f6ff;--nd-muted:#b8c5df;--nd-purple:#7547ff;--nd-cyan:#27d5ed}
@@ -209,4 +209,10 @@ html[data-noorpa-app="corporate"] body main :is(.section,.section-head,.section-
  outline:0!important;box-shadow:none!important;
 }
 </style>
-</body></html>
+<style id="noorpa-corporate-responsive-final">
+/* Responsive safeguards for every NOORPA corporate page. */
+html[data-noorpa-app="corporate"] body{overflow-x:clip!important;min-width:320px!important}
+html[data-noorpa-app="corporate"] body main,html[data-noorpa-app="corporate"] body main>*{min-width:0!important;max-width:100%}
+html[data-noorpa-app="corporate"] body main img,html[data-noorpa-app="corporate"] body main iframe{max-width:100%!important}
+html[data-noorpa-app="corporate"] body main :is(.grid,.grid.two,.feature-list,.split,.contact-grid,.footer-grid){min-width:0!important}
+</style></body></html>
