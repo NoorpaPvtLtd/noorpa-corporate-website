@@ -256,3 +256,53 @@ html[data-noorpa-app="corporate"] .site-footer{margin-left:248px!important;backg
  html[data-noorpa-app="corporate"] body main,
  html[data-noorpa-app="corporate"] .site-footer{margin-left:0!important}
 }
+
+
+/* NOORPA ecosystem layout safety: keep every content block inside its available width. */
+html[data-noorpa-app],html[data-noorpa-app] body{width:100%;max-width:100%;min-width:0}
+html[data-noorpa-app] *,html[data-noorpa-app] *::before,html[data-noorpa-app] *::after{box-sizing:border-box}
+html[data-noorpa-app] :is(main,section,article,aside,header,footer,nav,.container,.wrap,.shell,.content,.workspace,.panel,.card,.grid,.grid2,.cards,.layout,.split,.feature-list,.toolbar,.topline){min-width:0;max-width:100%}
+html[data-noorpa-app] :is(p,li,dd,dt,h1,h2,h3,h4,label,.muted,.description,.summary){overflow-wrap:anywhere}
+html[data-noorpa-app] img,html[data-noorpa-app] video,html[data-noorpa-app] canvas,html[data-noorpa-app] svg{max-width:100%}
+html[data-noorpa-app] :is(.table-wrap,.tablewrap,.table-container,.table-responsive){width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+html[data-noorpa-app] :is(.table-wrap,.tablewrap,.table-container,.table-responsive) table{max-width:100%}
+html[data-noorpa-app] :is(.chart,.chart-container,.chart-wrap,.chart-wrapper,.visualization,.graph){width:100%;max-width:100%;min-width:0}
+html[data-noorpa-app] :is(.chart,.chart-container,.chart-wrap,.chart-wrapper,.visualization,.graph) canvas,
+html[data-noorpa-app] :is(.chart,.chart-container,.chart-wrap,.chart-wrapper,.visualization,.graph) svg{display:block;max-width:100%;height:auto}
+html[data-noorpa-app] :is(.grid,.grid2,.cards,.cards3,.feature-list,.split,.layout){min-width:0}
+html[data-noorpa-app] :is(button,a,input,select,textarea){max-width:100%}
+html[data-noorpa-app] body{overflow-x:clip}
+@supports not (overflow:clip){html[data-noorpa-app] body{overflow-x:hidden}}
+@media(max-width:1050px){
+ html[data-noorpa-app] :is(.grid,.grid2,.cards,.cards3,.feature-list,.split,.layout){min-width:0}
+}
+@media(max-width:700px){
+ html[data-noorpa-app] :is(.container,.wrap,.content,.workspace,main){width:100%;max-width:100%;min-width:0}
+ html[data-noorpa-app] :is(.panel,.card){min-width:0}
+ html[data-noorpa-app] :is(.toolbar,.actions,.row){min-width:0;max-width:100%;flex-wrap:wrap}
+}
+
+
+/* NOORPA corporate pages: reflow navigation and content before columns become cramped. */
+html[data-noorpa-app="corporate"] main{min-width:0;width:auto;max-width:none}
+html[data-noorpa-app="corporate"] .container{width:min(var(--max,1200px),calc(100% - 48px));max-width:100%}
+html[data-noorpa-app="corporate"] :is(.grid,.grid.two,.split,.feature-list,.stats,.director-grid,.contact-grid,.footer-grid){grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+html[data-noorpa-app="corporate"] .nav-links{min-width:0;flex-wrap:wrap;white-space:normal}
+html[data-noorpa-app="corporate"] :is(.card,.feature,.director-card,.visual-panel){min-width:0;max-width:100%}
+html[data-noorpa-app="corporate"] :is(.card p,.feature span,.director-card p){overflow-wrap:anywhere}
+html[data-noorpa-app="corporate"] :is(.table-wrap,.tablewrap,.table-responsive){max-width:100%;overflow-x:auto}
+@media(min-width:701px) and (max-width:1100px){
+ html[data-noorpa-app="corporate"] .nav{gap:8px;flex-wrap:wrap;padding-block:8px}
+ html[data-noorpa-app="corporate"] .nav-links{order:3;flex:1 0 100%;justify-content:flex-start;gap:14px}
+ html[data-noorpa-app="corporate"] main{margin-left:220px!important}
+}
+@media(max-width:700px){
+ html[data-noorpa-app="corporate"] .container{width:calc(100% - 32px)}
+ html[data-noorpa-app="corporate"] main{margin-left:0!important;width:100%;max-width:100%;padding-inline:0}
+ html[data-noorpa-app="corporate"] :is(.grid,.grid.two,.split,.feature-list,.stats,.director-grid,.contact-grid,.footer-grid){grid-template-columns:minmax(0,1fr)}
+ html[data-noorpa-app="corporate"] .hero-content{width:100%;min-width:0}
+}
+@media(orientation:landscape) and (max-height:600px) and (max-width:950px){
+ html[data-noorpa-app="corporate"] .hero{min-height:0}
+ html[data-noorpa-app="corporate"] .hero-content{padding-block:28px}
+}
