@@ -2871,4 +2871,84 @@ html[data-noorpa-app="accounts"] #workspace .modal .dialog{width:min(760px,calc(
 }
 </style>
 
+
+<style id="noorpa-mobile-header-selector-fix">
+/* The section menu lives inside .headright. Keep that group and its menu visible on every mobile section. */
+@media(max-width:900px){
+ html[data-noorpa-app="accounts"] #workspace>header{
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:space-between!important;gap:7px!important;
+  min-width:0!important;overflow:visible!important;
+ }
+ html[data-noorpa-app="accounts"] #workspace>header>.brand{
+  display:flex!important;flex:1 1 auto!important;min-width:0!important;gap:7px!important;
+ }
+ html[data-noorpa-app="accounts"] #workspace>header>.brand .noorpa-header-logo{
+  flex:0 0 auto!important;width:clamp(68px,18vw,92px)!important;height:42px!important;object-fit:contain!important;
+ }
+ html[data-noorpa-app="accounts"] #workspace>header>.brand small{
+  display:block!important;font-size:clamp(6px,1.6vw,8px)!important;white-space:nowrap!important;
+ }
+ html[data-noorpa-app="accounts"] #workspace>header>.headright{
+  display:flex!important;visibility:visible!important;position:relative!important;
+  flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;
+  align-items:center!important;justify-content:flex-end!important;flex-wrap:nowrap!important;
+  gap:clamp(2px,.7vw,6px)!important;overflow:visible!important;
+ }
+ html[data-noorpa-app="accounts"] #workspace>header>.headright>#mobileSectionMenu{
+  display:block!important;visibility:visible!important;position:relative!important;inset:auto!important;
+  z-index:150!important;flex:0 0 36px!important;width:36px!important;height:36px!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+ }
+ html[data-noorpa-app="accounts"] #workspace>header>.headright>#mobileSectionMenu>#sectionMenuToggle{
+  display:grid!important;place-items:center!important;position:relative!important;
+  width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+  margin:0!important;padding:0!important;border-radius:9px!important;
+  background:#173653!important;color:#f4f8ff!important;border:1px solid #315575!important;
+ }
+ html[data-noorpa-app="accounts"] #workspace>header>.headright>#mobileSectionMenu>#sectionMenuToggle svg{
+  width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;
+  stroke-width:2!important;stroke-linecap:round!important;
+ }
+ html[data-noorpa-app="accounts"] #workspace>header>.headright>#mobileSectionMenu>#mobileSectionPanel{
+  display:none!important;position:absolute!important;top:calc(100% + 8px)!important;
+  right:0!important;bottom:auto!important;left:auto!important;z-index:160!important;
+  width:min(270px,calc(100vw - 18px))!important;max-height:min(70dvh,480px)!important;
+  overflow:auto!important;padding:7px!important;border:1px solid #315575!important;
+  border-radius:13px!important;background:#102541!important;color:#f4f8ff!important;
+  box-shadow:0 16px 42px #0009!important;
+ }
+ html[data-noorpa-app="accounts"] #workspace>header>.headright>#mobileSectionMenu>#mobileSectionPanel.open{
+  display:grid!important;gap:4px!important;
+ }
+ html[data-noorpa-app="accounts"] #workspace>header>.headright>#mobileSectionMenu>#mobileSectionPanel button{
+  display:block!important;width:100%!important;min-height:42px!important;padding:10px 12px!important;
+  text-align:left!important;border:0!important;border-radius:8px!important;
+  background:transparent!important;color:#eef5ff!important;font-size:13px!important;
+ }
+ html[data-noorpa-app="accounts"] #workspace>header>.headright>#mobileSectionMenu>#mobileSectionPanel button.active{
+  background:#214665!important;color:#75e1ee!important;
+ }
+ html[data-noorpa-app="accounts"][data-theme="light"] #workspace>header>.headright>#mobileSectionMenu>#sectionMenuToggle{
+  background:#f3f8fc!important;color:#173653!important;border-color:#cbd9e6!important;
+ }
+ html[data-noorpa-app="accounts"][data-theme="light"] #workspace>header>.headright>#mobileSectionMenu>#mobileSectionPanel{
+  background:#fff!important;color:#173653!important;border-color:#cbd9e6!important;
+ }
+ html[data-noorpa-app="accounts"][data-theme="light"] #workspace>header>.headright>#mobileSectionMenu>#mobileSectionPanel button{
+  color:#173653!important;
+ }
+}
+@media(max-width:700px){
+ html[data-noorpa-app="accounts"] #workspace>header>.headright .head-icon,
+ html[data-noorpa-app="accounts"] #workspace>header>.headright .profile-toggle{
+  flex:0 0 33px!important;width:33px!important;height:33px!important;min-width:33px!important;min-height:33px!important;
+ }
+ html[data-noorpa-app="accounts"] #workspace>header>.headright>#mobileSectionMenu,
+ html[data-noorpa-app="accounts"] #workspace>header>.headright>#mobileSectionMenu>#sectionMenuToggle{
+  flex-basis:34px!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
+ }
+}
+</style>
+
 </body></html>
