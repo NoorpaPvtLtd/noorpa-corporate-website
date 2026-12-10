@@ -3255,4 +3255,39 @@ html[data-noorpa-app="accounts"] #workspace #mobileSectionPanel#mobileSectionPan
  });
 })();
 </script>
+
+<script id="noorpa-section-menu-pointer-fallback">
+(()=> {
+ const toggle=document.getElementById('sectionMenuToggle');
+ const panel=document.getElementById('mobileSectionPanel');
+ if(!toggle||!panel)return;
+ const flip=()=>{
+  const open=panel.classList.toggle('open');
+  toggle.setAttribute('aria-expanded',String(open));
+  const profile=document.getElementById('profileMenu');
+  const profileToggle=document.getElementById('profileToggle');
+  profile?.classList.remove('open');
+  profileToggle?.setAttribute('aria-expanded','false');
+ };
+ toggle.addEventListener('pointerdown',event=>{
+  if(event.button!==0)return;
+  event.preventDefault();event.stopPropagation();
+  toggle.dataset.pointerActivation='yes';flip();
+ },{capture:true});
+ toggle.addEventListener('click',event=>{
+  event.preventDefault();event.stopPropagation();
+  if(toggle.dataset.pointerActivation){delete toggle.dataset.pointerActivation;return}
+  flip();
+ },{capture:true});
+ panel.addEventListener('click',event=>{
+  const item=event.target.closest('[data-mobile-tab]');
+  if(!item)return;
+  event.preventDefault();event.stopPropagation();
+  const tab=item.dataset.mobileTab;
+  document.querySelector('#nav button[data-tab="'+tab+'"]')?.click();
+  panel.classList.remove('open');
+  toggle.setAttribute('aria-expanded','false');
+ });
+})();
+</script>
 </body></html>
