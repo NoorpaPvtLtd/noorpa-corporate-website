@@ -3312,6 +3312,13 @@ html[data-noorpa-app="accounts"] #workspace>header>.headright .profile-menu{
 
 <style id="noorpa-accounts-left-menu-icon">
 @media(min-width:1101px){
+ html[data-noorpa-app="accounts"] #workspace>header{
+  z-index:160!important;background:transparent!important;border-right:0!important;
+  pointer-events:none!important
+ }
+ html[data-noorpa-app="accounts"] #workspace>header:after{display:none!important}
+ html[data-noorpa-app="accounts"] #workspace>header>.brand,
+ html[data-noorpa-app="accounts"] #workspace>header>.headright{pointer-events:auto!important}
  html[data-noorpa-app="accounts"] #workspace>header>.headright #mobileSectionMenu#mobileSectionMenu{
   display:block!important;position:fixed!important;left:158px!important;right:auto!important;
   top:145px!important;bottom:auto!important;z-index:140!important;width:40px!important;height:40px!important
