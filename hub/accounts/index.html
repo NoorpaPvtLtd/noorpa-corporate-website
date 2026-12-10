@@ -3129,4 +3129,37 @@ html[data-noorpa-app="accounts"][data-theme="light"] #workspace>header .headrigh
 }
 html[data-noorpa-app="accounts"][data-theme="light"] #workspace>header .headright #mobileSectionPanel button{color:#173653!important}
 </style>
+
+<style id="noorpa-accounts-menu-priority-fix">
+/* Outrank the canonical desktop rule that hides the mobile section picker. */
+html[data-noorpa-app="accounts"] #workspace #mobileSectionMenu#mobileSectionMenu{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:fixed!important;top:14px!important;right:20px!important;bottom:auto!important;left:auto!important;
+ z-index:180!important;width:40px!important;height:40px!important;overflow:visible!important
+}
+html[data-noorpa-app="accounts"] #workspace #sectionMenuToggle#sectionMenuToggle{
+ display:grid!important;visibility:visible!important;opacity:1!important;place-items:center!important;
+ position:relative!important;width:40px!important;height:40px!important;min-width:40px!important;
+ min-height:40px!important;margin:0!important;padding:0!important;border-radius:11px!important;
+ background:#122b49!important;color:#eaf4ff!important;border:1px solid #34516f!important
+}
+html[data-noorpa-app="accounts"] #workspace #mobileSectionPanel#mobileSectionPanel{
+ display:none!important;position:absolute!important;top:calc(100% + 8px)!important;right:0!important;
+ bottom:auto!important;left:auto!important;width:min(280px,calc(100vw - 20px))!important;
+ max-height:min(70dvh,480px)!important;overflow-y:auto!important;padding:7px!important;
+ border:1px solid #315575!important;border-radius:13px!important;background:#102541!important;
+ color:#f4f8ff!important;box-shadow:0 16px 42px #0009!important
+}
+html[data-noorpa-app="accounts"] #workspace #mobileSectionPanel#mobileSectionPanel.open{display:grid!important;gap:4px!important}
+html[data-noorpa-app="accounts"] #workspace #mobileSectionPanel#mobileSectionPanel button{
+ display:block!important;width:100%!important;min-height:42px!important;padding:10px 12px!important;
+ border:0!important;border-radius:8px!important;background:transparent!important;color:#eef5ff!important;
+ text-align:left!important;font-size:13px!important
+}
+@media(max-width:700px){
+ html[data-noorpa-app="accounts"] #workspace #mobileSectionMenu#mobileSectionMenu{
+  position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important
+ }
+}
+</style>
 </body></html>
