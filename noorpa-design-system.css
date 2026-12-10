@@ -392,3 +392,16 @@ html[data-noorpa-app="pfz-lab"] :is(input,select,textarea){
 @media(prefers-reduced-motion:reduce){
   html[data-noorpa-app] :is(button,.btn,.nav-cta,.card,.app){transition:none!important}
 }
+
+
+/* NOORPA typography standard: one font family across every product */
+html[data-noorpa-app] body,
+html[data-noorpa-app] body *,
+html[data-noorpa-app] body *::before,
+html[data-noorpa-app] body *::after,
+html[data-noorpa-app] button,
+html[data-noorpa-app] input,
+html[data-noorpa-app] select,
+html[data-noorpa-app] textarea{
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;
+}
