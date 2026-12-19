@@ -2571,6 +2571,62 @@ html[data-theme="light"] #workspace { --accounts-surface:#ffffff; --accounts-sur
 }
 </style>
 
+
+<style id="noorpa-accounts-global-seamless-background-v5">
+/* Final mobile surface normalisation: keep one continuous page/panel surface */
+@media(max-width:700px){
+ html body #workspace main .tab .panel .tablewrap,
+ html body #workspace main .tab .panel .tablewrap table,
+ html body #workspace main .tab .panel .tablewrap tbody{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+ }
+ html body #workspace main .tab .panel .tablewrap tbody tr,
+ html body #workspace main .tab .panel .tablewrap tbody tr td,
+ html body #workspace main .tab .panel .tablewrap tbody tr td>*{
+  background:transparent!important;
+  box-shadow:none!important;
+ }
+ html body #workspace main .tab .panel .tablewrap tbody tr{
+  border:0!important;
+  border-bottom:1px solid var(--accounts-border-soft,#294057)!important;
+  border-radius:0!important;
+  margin:0!important;
+ }
+ html body #workspace main .tab .panel .tablewrap tbody tr:last-child{
+  border-bottom:0!important;
+ }
+ html body #workspace main .tab .panel .tablewrap tbody td{
+  border-left:0!important;
+  border-right:0!important;
+  border-top:0!important;
+  border-radius:0!important;
+ }
+ html body #workspace main .tab .panel .tablewrap tbody td:before{
+  background:transparent!important;
+ }
+ html body #workspace main .tab .panel{
+  background:var(--accounts-surface,#111f32)!important;
+  border:1px solid var(--accounts-border,#29435a)!important;
+  box-shadow:none!important;
+ }
+ html body #workspace main .tab .partner-profile-card,
+ html body #workspace main .tab .partner-dash-item,
+ html body #workspace main .tab .detail-field{
+  box-shadow:none!important;
+ }
+ html[data-theme="light"] body #workspace main .tab .panel{
+  background:#fff!important;
+  border-color:#d7e3ed!important;
+ }
+ html[data-theme="light"] body #workspace main .tab .panel .tablewrap tbody tr{
+  border-bottom-color:#e5edf3!important;
+ }
+}
+</style>
+
 </head>
 <body>
 <section id="login" class="login-shell">
