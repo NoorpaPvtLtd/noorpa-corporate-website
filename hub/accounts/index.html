@@ -2675,6 +2675,49 @@ html[data-theme="light"] #workspace { --accounts-surface:#ffffff; --accounts-sur
 }
 </style>
 
+
+<style id="noorpa-record-card-border-completion-v7">
+/* Prevent the record-card grid from inheriting table/panel inset spacing.
+   Draw a continuous, high-contrast perimeter on every record card. */
+#workspace .tab .panel:has(>.tablewrap>.account-record-grid){
+ padding:12px!important;
+}
+#workspace .tab .tablewrap:has(>.account-record-grid){
+ display:block!important;width:100%!important;max-width:100%!important;
+ min-width:0!important;margin:0!important;padding:0!important;
+ overflow:visible!important;border:0!important;background:transparent!important;
+ box-sizing:border-box!important;
+}
+#workspace .tab .account-record-grid{
+ display:grid!important;width:100%!important;max-width:100%!important;
+ min-width:0!important;margin:0!important;padding:0!important;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr))!important;
+ gap:12px!important;box-sizing:border-box!important;
+}
+#workspace .tab .account-record-card{
+ position:relative!important;display:flex!important;box-sizing:border-box!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ margin:0!important;overflow:visible!important;
+ border:1.5px solid #49627a!important;
+ border-radius:16px!important;
+ box-shadow:inset 0 0 0 1px rgba(160,195,220,.10),0 3px 12px rgba(0,0,0,.12)!important;
+}
+html[data-theme="light"] #workspace .tab .account-record-card{
+ border-color:#c4d4e1!important;
+ box-shadow:inset 0 0 0 1px rgba(110,145,170,.12),0 3px 12px rgba(20,40,60,.06)!important;
+}
+#workspace .tab .account-record-card::after{
+ content:"";position:absolute;inset:0;border:1px solid rgba(190,220,240,.10);
+ border-radius:inherit;pointer-events:none;
+}
+html[data-theme="light"] #workspace .tab .account-record-card::after{border-color:rgba(70,100,130,.10)}
+@media(max-width:700px){
+ #workspace .tab .panel:has(>.tablewrap>.account-record-grid){padding:12px!important}
+ #workspace .tab .account-record-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ #workspace .tab .account-record-card{border-width:1.5px!important;border-radius:16px!important}
+}
+</style>
+
 </head>
 <body>
 <section id="login" class="login-shell">
