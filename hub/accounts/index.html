@@ -2259,6 +2259,110 @@ html[data-theme="light"] #workspace { --accounts-surface:#ffffff; --accounts-sur
 }
 </style>
 
+
+<style id="noorpa-accounts-mobile-card-fit-v2">
+/* Mobile transaction and data cards: fit viewport, stack values to prevent clipping */
+@media (max-width:700px) {
+  html,body,#workspace,#workspace main,#workspace .tab,#workspace .panel,
+  #workspace .tablewrap,#workspace .tablewrap table,#workspace .tablewrap tbody,
+  #workspace .tablewrap tr,#workspace .tablewrap td {
+    box-sizing:border-box!important;
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  #workspace main { width:100%!important; overflow-x:clip!important; }
+  #workspace .tab { width:100%!important; }
+  #workspace .panel { width:100%!important; }
+  #workspace .tablewrap {
+    width:100%!important;
+    max-width:100%!important;
+    overflow:visible!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  #workspace .tablewrap table {
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    table-layout:fixed!important;
+  }
+  #workspace .tablewrap tbody {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;
+    gap:10px!important;
+  }
+  #workspace .tablewrap tr {
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+    padding:10px 13px!important;
+    margin:0!important;
+    border:1px solid var(--accounts-border)!important;
+    border-radius:14px!important;
+    overflow:hidden!important;
+  }
+  #workspace .tablewrap td,
+  #workspace .tablewrap td[data-label] {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+    gap:5px!important;
+    padding:9px 0!important;
+    margin:0!important;
+    border:0!important;
+    border-bottom:1px solid var(--accounts-border-soft)!important;
+    white-space:normal!important;
+    text-align:left!important;
+    line-height:1.45!important;
+    overflow:visible!important;
+    overflow-wrap:anywhere!important;
+    word-break:break-word!important;
+  }
+  #workspace .tablewrap td:last-child { border-bottom:0!important; }
+  #workspace .tablewrap td:before {
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    font-size:10px!important;
+    line-height:1.35!important;
+  }
+  #workspace .tablewrap td > *,
+  #workspace .tablewrap td a,
+  #workspace .tablewrap td span,
+  #workspace .tablewrap td strong,
+  #workspace .tablewrap td button {
+    max-width:100%!important;
+    min-width:0!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    word-break:break-word!important;
+  }
+  #workspace .tablewrap td[data-label="Actions"] {
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:flex-start!important;
+    gap:8px!important;
+  }
+  #workspace .tablewrap td[data-label="Actions"]:before {
+    flex:1 0 100%!important;
+    width:100%!important;
+  }
+  #workspace .tablewrap td[data-label="Actions"] button {
+    flex:0 1 auto!important;
+    width:auto!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <section id="login" class="login-shell">
