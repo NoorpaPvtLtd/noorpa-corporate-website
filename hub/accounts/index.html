@@ -2627,6 +2627,54 @@ html[data-theme="light"] #workspace { --accounts-surface:#ffffff; --accounts-sur
 }
 </style>
 
+
+<style id="noorpa-accounts-unified-record-cards-v6">
+/* All Accounts sections share the Dashboard card language */
+.account-record-grid{
+ display:grid!important;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr))!important;
+ gap:12px!important;
+ width:100%!important;min-width:0!important;align-items:stretch!important
+}
+.account-record-card{
+ display:flex!important;flex-direction:column!important;gap:0!important;
+ min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+ padding:16px!important;border:1px solid var(--tone-border,var(--line))!important;
+ border-radius:14px!important;box-shadow:0 2px 8px #14213a12!important;
+ color:var(--tone-ink,var(--ink))!important;overflow:hidden!important
+}
+.account-record-card:nth-child(6n+1){background:var(--tone-fern)!important;border-color:var(--tone-border)!important}
+.account-record-card:nth-child(6n+2){background:var(--tone-pistachio)!important;border-color:var(--tone-border)!important}
+.account-record-card:nth-child(6n+3){background:var(--tone-fennel)!important;border-color:var(--tone-border)!important}
+.account-record-card:nth-child(6n+4){background:var(--tone-peony)!important;border-color:var(--tone-border)!important}
+.account-record-card:nth-child(6n+5){background:var(--tone-peach)!important;border-color:var(--tone-border)!important}
+.account-record-card:nth-child(6n){background:var(--tone-honey)!important;border-color:var(--tone-border)!important}
+.record-card-heading{display:grid;gap:6px;min-width:0;padding-bottom:12px;margin-bottom:2px;border-bottom:1px solid color-mix(in srgb,var(--tone-border) 80%,transparent)}
+.record-card-heading>span,.record-card-field>span{
+ color:var(--muted)!important;font-size:10px!important;font-weight:800!important;
+ letter-spacing:.055em!important;text-transform:uppercase!important;line-height:1.35!important
+}
+.record-card-heading>strong{display:block;min-width:0;color:var(--tone-ink)!important;font-size:16px!important;line-height:1.35!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+.record-card-field{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:10px;align-items:start;min-width:0;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--tone-border) 75%,transparent)}
+.record-card-field:last-child{border-bottom:0;padding-bottom:0}
+.record-card-field>div{min-width:0;color:var(--tone-ink)!important;font-size:13px!important;line-height:1.45!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+.record-card-field>div>*{max-width:100%!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+.record-card-field button{margin:0 5px 5px 0!important;white-space:normal!important}
+.record-card-actions>div{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px}
+.account-record-card .tag{max-width:100%;white-space:normal}
+.account-record-grid .empty{grid-column:1/-1}
+@media(max-width:700px){
+ .account-record-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ .account-record-card{padding:14px!important;border-radius:14px!important}
+ .record-card-heading{padding-bottom:10px}
+ .record-card-field{grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);gap:8px;padding:9px 0}
+}
+@media(max-width:380px){
+ .record-card-field{grid-template-columns:minmax(0,1fr);gap:4px}
+ .record-card-field>div{font-size:13px!important}
+}
+</style>
+
 </head>
 <body>
 <section id="login" class="login-shell">
@@ -2725,7 +2773,26 @@ function txTable(rows,actions=true){
 }
 function renderTx(){let f=$('txfilter').value,from=$('txfrom').value,to=$('txto').value;$('txtable').innerHTML=txTable(data.transactions.filter(x=>(!f||x.type===f)&&(!from||x.date>=from)&&(!to||x.date<=to)))}
 $('txfilter').onchange=renderTx;$('txfrom').onchange=renderTx;$('txto').onchange=renderTx;
-function simpleTable(rows,headers,renderRow,empty){return rows.length?`<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}<th>Actions</th></tr></thead><tbody>${rows.map(renderRow).join('')}</tbody></table>`:`<div class="empty">${empty}</div>`}
+function recordCardsFromTable(markup){
+ const template=document.createElement('template');template.innerHTML=markup;
+ const table=template.content.querySelector('table');if(!table)return markup;
+ const headers=Array.from(table.querySelectorAll('thead th')).map(th=>th.textContent.trim());
+ const rows=Array.from(table.querySelectorAll('tbody tr'));
+ if(!rows.length)return '<div class="empty">No records to display.</div>';
+ return '<div class="account-record-grid">'+rows.map(row=>{
+  const cells=Array.from(row.children).filter(cell=>cell.tagName==='TD');
+  if(!cells.length)return '';
+  const first=cells[0],titleLabel=headers[0]||'Record';
+  const title='<div class="record-card-heading"><span>'+titleLabel+'</span><strong>'+first.innerHTML+'</strong></div>';
+  const fields=cells.slice(1).map((cell,index)=>{
+   const label=headers[index+1]||'Details';
+   const isAction=label.toLowerCase()==='actions';
+   return '<div class="record-card-field'+(isAction?' record-card-actions':'')+'"><span>'+label+'</span><div>'+cell.innerHTML+'</div></div>';
+  }).join('');
+  return '<article class="card account-record-card">'+title+fields+'</article>';
+ }).join('')+'</div>';
+}
+function simpleTable(rows,headers,renderRow,empty){return rows.length?recordCardsFromTable(`<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}<th>Actions</th></tr></thead><tbody>${rows.map(renderRow).join('')}</tbody></table>`):`<div class="empty">${empty}</div>`}
 function acts(t,x){return `<td><button class="light" data-edit="${t}:${x.id}">Edit</button> <button class="del" data-archive="${t}:${x.id}">Archive</button></td>`}
 function renderPartners(){
  const contributions=data.transactions.filter(t=>t.type==='Contribution');
@@ -2770,10 +2837,10 @@ function renderTasks(){$('tasktable').innerHTML=simpleTable(data.tasks,['Task','
 function renderMilestones(){$('milestonetable').innerHTML=simpleTable(data.milestones,['Milestone','Owner','Due','Status','Progress'],m=>`<tr><td>${esc(m.title)}</td><td>${esc(partner(m.owner_id))}</td><td>${esc(m.due_date)}</td><td><span class="tag ${statusTagClass(m.status)}">${esc(m.status||'—')}</span></td><td>${Number(m.progress||0)}%</td>${acts('milestones',m)}</tr>`,'No milestones added.')}
 function renderReports(){let vendor=total('Vendor payment'),oop=data.transactions.filter(t=>t.type==='Expense'&&t.paid_by&&t.paid_by!=='Company').reduce((s,t)=>s+Number(t.amount||0),0);$('rnet').textContent=money(total('Contribution')-total('Expense')-vendor);$('rvendor').textContent=money(vendor);$('roop').textContent=money(oop);$('rmile').textContent=data.milestones.filter(m=>m.status==='Completed').length;$('reporttable').innerHTML=simpleTable(data.partners,['Partner','Contributions','Personal expenses','Pending reimbursement'],p=>{let tx=data.transactions.filter(t=>t.partner_id===p.id);return `<tr><td>${esc(p.name)}</td><td>${money(tx.filter(t=>t.type==='Contribution').reduce((s,t)=>s+Number(t.amount||0),0))}</td><td>${money(tx.filter(t=>t.type==='Expense'&&t.paid_by!=='Company').reduce((s,t)=>s+Number(t.amount||0),0))}</td><td>${money(tx.filter(t=>t.type==='Expense'&&t.paid_by!=='Company'&&t.reimbursement_status!=='Reimbursed').reduce((s,t)=>s+Number(t.amount||0),0))}</td></tr>`},'Add partner profiles to generate reports.')}
 function reportTransactions(){let from=$('reportfrom').value,to=$('reportto').value;return data.transactions.filter(t=>(!from||t.date>=from)&&(!to||t.date<=to))}
-function renderReports(){let tx=reportTransactions(),sumType=type=>tx.filter(t=>t.type===type).reduce((s,t)=>s+Number(t.amount||0),0),vendor=sumType('Vendor payment'),ownExpense=tx.filter(t=>t.type==='Expense'&&t.paid_by&&t.paid_by!=='Company').reduce((s,t)=>s+Number(t.amount||0),0);$('rnet').textContent=money(sumType('Contribution')-sumType('Expense')-vendor-sumType('Reimbursement'));$('rvendor').textContent=money(vendor);$('roop').textContent=money(ownExpense);$('rmile').textContent=data.milestones.filter(m=>m.status==='Completed').length;let html='<table><thead><tr><th>Partner</th><th>Contributions</th><th>Personal expenses</th><th>Pending reimbursement</th></tr></thead><tbody>';data.partners.forEach(p=>{let a=tx.filter(t=>t.partner_id===p.id||t.paid_by===p.name);let c=a.filter(t=>t.type==='Contribution').reduce((s,t)=>s+Number(t.amount||0),0),e=a.filter(t=>t.type==='Expense'&&t.paid_by!=='Company').reduce((s,t)=>s+Number(t.amount||0),0),pending=a.filter(t=>t.type==='Expense'&&t.paid_by!=='Company'&&t.reimbursement_status!=='Reimbursed').reduce((s,t)=>s+Number(t.amount||0),0);html+='<tr><td>'+esc(p.name)+'</td><td>'+money(c)+'</td><td>'+money(e)+'</td><td>'+money(pending)+'</td></tr>'});$('reporttable').innerHTML=html+'</tbody></table>';let byMonth={};tx.forEach(t=>{let m=String(t.date||'').slice(0,7);if(!m)return;byMonth[m]??={c:0,e:0,v:0,r:0};if(t.type==='Contribution')byMonth[m].c+=Number(t.amount||0);if(t.type==='Expense')byMonth[m].e+=Number(t.amount||0);if(t.type==='Vendor payment')byMonth[m].v+=Number(t.amount||0);if(t.type==='Reimbursement')byMonth[m].r+=Number(t.amount||0)});let months=Object.keys(byMonth).sort().reverse(),mh='<table><thead><tr><th>Month</th><th>Contributions</th><th>Expenses</th><th>Vendor payments</th><th>Reimbursements</th><th>Net movement</th></tr></thead><tbody>';months.forEach(m=>{let x=byMonth[m];mh+='<tr><td>'+esc(m)+'</td><td>'+money(x.c)+'</td><td>'+money(x.e)+'</td><td>'+money(x.v)+'</td><td>'+money(x.r)+'</td><td><b>'+money(x.c-x.e-x.v-x.r)+'</b></td></tr>'});$('monthlytable').innerHTML=months.length?mh+'</tbody></table>':'<div class="empty">No transactions in this date range.</div>'}
+function renderReports(){let tx=reportTransactions(),sumType=type=>tx.filter(t=>t.type===type).reduce((s,t)=>s+Number(t.amount||0),0),vendor=sumType('Vendor payment'),ownExpense=tx.filter(t=>t.type==='Expense'&&t.paid_by&&t.paid_by!=='Company').reduce((s,t)=>s+Number(t.amount||0),0);$('rnet').textContent=money(sumType('Contribution')-sumType('Expense')-vendor-sumType('Reimbursement'));$('rvendor').textContent=money(vendor);$('roop').textContent=money(ownExpense);$('rmile').textContent=data.milestones.filter(m=>m.status==='Completed').length;let html='<table><thead><tr><th>Partner</th><th>Contributions</th><th>Personal expenses</th><th>Pending reimbursement</th></tr></thead><tbody>';data.partners.forEach(p=>{let a=tx.filter(t=>t.partner_id===p.id||t.paid_by===p.name);let c=a.filter(t=>t.type==='Contribution').reduce((s,t)=>s+Number(t.amount||0),0),e=a.filter(t=>t.type==='Expense'&&t.paid_by!=='Company').reduce((s,t)=>s+Number(t.amount||0),0),pending=a.filter(t=>t.type==='Expense'&&t.paid_by!=='Company'&&t.reimbursement_status!=='Reimbursed').reduce((s,t)=>s+Number(t.amount||0),0);html+='<tr><td>'+esc(p.name)+'</td><td>'+money(c)+'</td><td>'+money(e)+'</td><td>'+money(pending)+'</td></tr>'});$('reporttable').innerHTML=recordCardsFromTable(html+'</tbody></table>');let byMonth={};tx.forEach(t=>{let m=String(t.date||'').slice(0,7);if(!m)return;byMonth[m]??={c:0,e:0,v:0,r:0};if(t.type==='Contribution')byMonth[m].c+=Number(t.amount||0);if(t.type==='Expense')byMonth[m].e+=Number(t.amount||0);if(t.type==='Vendor payment')byMonth[m].v+=Number(t.amount||0);if(t.type==='Reimbursement')byMonth[m].r+=Number(t.amount||0)});let months=Object.keys(byMonth).sort().reverse(),mh='<table><thead><tr><th>Month</th><th>Contributions</th><th>Expenses</th><th>Vendor payments</th><th>Reimbursements</th><th>Net movement</th></tr></thead><tbody>';months.forEach(m=>{let x=byMonth[m];mh+='<tr><td>'+esc(m)+'</td><td>'+money(x.c)+'</td><td>'+money(x.e)+'</td><td>'+money(x.v)+'</td><td>'+money(x.r)+'</td><td><b>'+money(x.c-x.e-x.v-x.r)+'</b></td></tr>'});$('monthlytable').innerHTML=months.length?recordCardsFromTable(mh+'</tbody></table>'):'<div class="empty">No transactions in this date range.</div>'}
 function labelRecord(x){return x.name||x.title||x.description||x.vendor||x.type||'Record'}
-function renderArchive(){let rows=[];tables.forEach(t=>(data.archived[t]||[]).forEach(x=>rows.push({table:t,row:x})));if(!rows.length){$('archivetable').innerHTML='<div class="empty">Nothing is archived.</div>';return}let html='<table><thead><tr><th>Section</th><th>Record</th><th>Archived on</th><th>Actions</th></tr></thead><tbody>';rows.forEach(o=>{let x=o.row,can=o.table!=='transactions'||x.created_by===user?.id;html+='<tr><td>'+esc(o.table)+'</td><td>'+esc(labelRecord(x))+(o.table==='transactions'?' · '+money(x.amount):'')+'</td><td>'+esc(new Date(x.archived_at).toLocaleString())+'</td><td>'+(can?'<button class="light" data-restore="'+o.table+':'+x.id+'">Restore</button>':'<span class="tag">Read only</span>')+'</td></tr>'});$('archivetable').innerHTML=html+'</tbody></table>'}
-function renderHistory(){if(!data.history.length){$('historytable').innerHTML='<div class="empty">No activity has been recorded yet.</div>';return}let html='<table><thead><tr><th>When</th><th>Who</th><th>Section</th><th>Action</th><th>Record</th><th>Details</th></tr></thead><tbody>';data.history.forEach(h=>{let x=h.new_data||h.old_data||{};html+='<tr><td>'+esc(new Date(h.changed_at).toLocaleString())+'</td><td>'+esc(h.changed_by_email||'System')+'</td><td>'+esc(h.table_name.replace('noorpa_accounts_',''))+'</td><td><span class="tag">'+esc(h.action)+'</span></td><td>'+esc(labelRecord(x))+'</td><td><details><summary>View before / after</summary><pre>Before: '+esc(JSON.stringify(h.old_data,null,2)||'—')+'\\nAfter: '+esc(JSON.stringify(h.new_data,null,2)||'—')+'</pre></details></td></tr>'});$('historytable').innerHTML=html+'</tbody></table>'}
+function renderArchive(){let rows=[];tables.forEach(t=>(data.archived[t]||[]).forEach(x=>rows.push({table:t,row:x})));if(!rows.length){$('archivetable').innerHTML='<div class="empty">Nothing is archived.</div>';return}let html='<table><thead><tr><th>Section</th><th>Record</th><th>Archived on</th><th>Actions</th></tr></thead><tbody>';rows.forEach(o=>{let x=o.row,can=o.table!=='transactions'||x.created_by===user?.id;html+='<tr><td>'+esc(o.table)+'</td><td>'+esc(labelRecord(x))+(o.table==='transactions'?' · '+money(x.amount):'')+'</td><td>'+esc(new Date(x.archived_at).toLocaleString())+'</td><td>'+(can?'<button class="light" data-restore="'+o.table+':'+x.id+'">Restore</button>':'<span class="tag">Read only</span>')+'</td></tr>'});$('archivetable').innerHTML=recordCardsFromTable(html+'</tbody></table>')}
+function renderHistory(){if(!data.history.length){$('historytable').innerHTML='<div class="empty">No activity has been recorded yet.</div>';return}let html='<table><thead><tr><th>When</th><th>Who</th><th>Section</th><th>Action</th><th>Record</th><th>Details</th></tr></thead><tbody>';data.history.forEach(h=>{let x=h.new_data||h.old_data||{};html+='<tr><td>'+esc(new Date(h.changed_at).toLocaleString())+'</td><td>'+esc(h.changed_by_email||'System')+'</td><td>'+esc(h.table_name.replace('noorpa_accounts_',''))+'</td><td><span class="tag">'+esc(h.action)+'</span></td><td>'+esc(labelRecord(x))+'</td><td><details><summary>View before / after</summary><pre>Before: '+esc(JSON.stringify(h.old_data,null,2)||'—')+'\\nAfter: '+esc(JSON.stringify(h.new_data,null,2)||'—')+'</pre></details></td></tr>'});$('historytable').innerHTML=recordCardsFromTable(html+'</tbody></table>')}
 async function archiveRecord(table,id){if(!confirm('Move this record to Archived? You can restore it later.'))return;try{let {error}=await client().from(DB_TABLE[table]).update({archived_at:new Date().toISOString()}).eq('id',id);if(error)throw error;await load()}catch(e){alert('Could not archive this record: '+e.message)}}
 async function restoreRecord(table,id){try{let {error}=await client().from(DB_TABLE[table]).update({archived_at:null}).eq('id',id);if(error)throw error;await load()}catch(e){alert('Could not restore this record: '+e.message)}}
 async function openReceipt(id){let w=window.open('about:blank','_blank');try{let row=data.transactions.find(t=>t.id===id);if(!row?.receipt_path)throw Error('No receipt attached.');let {data:d,error}=await client().storage.from('noorpa-receipts').createSignedUrl(row.receipt_path,900);if(error)throw error;if(w)w.location=d.signedUrl;else location.href=d.signedUrl}catch(e){if(w)w.close();alert('Could not open receipt: '+e.message)}}
