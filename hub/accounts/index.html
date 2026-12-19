@@ -2769,7 +2769,7 @@ function txTable(rows,actions=true){
   <div class="tx-mobile-row"><span>Receipt</span><div>${receipt(x)}</div></div>
   ${actions?`<div class="tx-mobile-actions"><span>Actions</span><div>${rowActions(x)}</div></div>`:''}
  </article>`).join('')}</div>`;
- return desktop+mobile;
+ return recordCardsFromTable(desktop);
 }
 function renderTx(){let f=$('txfilter').value,from=$('txfrom').value,to=$('txto').value;$('txtable').innerHTML=txTable(data.transactions.filter(x=>(!f||x.type===f)&&(!from||x.date>=from)&&(!to||x.date<=to)))}
 $('txfilter').onchange=renderTx;$('txfrom').onchange=renderTx;$('txto').onchange=renderTx;
