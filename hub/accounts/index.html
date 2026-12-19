@@ -2638,22 +2638,7 @@ html[data-theme="light"] #workspace { --accounts-surface:#ffffff; --accounts-sur
  <div id="authmsg" role="status"></div><div class="foot" style="color:#b9c9e2!important;">Authorised NOORPA partners only</div></div>
 </section>
 <div id="workspace" class="hidden">
-<header><div class="brand"><img class="noorpa-header-logo" src="https://www.noorpa.com/assets/images/noorpa-full-logo.webp" alt="NOORPA Private Limited"><div><small>ACCOUNTS WORKSPACE</small></div></div><div class="headright"><button class="head-icon" id="refresh" type="button" aria-label="Refresh data" title="Refresh data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-4L4 9m0-4v4h4m-4 4a8 8 0 0 0 14.9 4L20 15m0 4v-4h-4"/></svg></button><button class="head-icon" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">☀</button><div class="profile-wrap"><button class="head-icon profile-toggle" id="profileToggle" type="button" aria-label="Account options" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu" title="Account options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div class="profile-menu" id="profileMenu" role="menu"><div class="profile-email-label">Signed in as</div><div class="profile-email" id="who"></div><button class="profile-signout" id="logout" type="button" role="menuitem">Sign out</button></div></div><details id="mobileSectionMenu" class="mobile-section-menu">
-<summary id="sectionMenuToggle" aria-label="Open section menu" aria-expanded="false" aria-controls="mobileSectionPanel" title="Sections">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-</summary>
-<div id="mobileSectionPanel" role="menu" aria-label="Accounts sections">
-<button type="button" data-mobile-tab="dashboard" class="active" role="menuitem">Dashboard</button>
-<button type="button" data-mobile-tab="transactions" role="menuitem">Transactions</button>
-<button type="button" data-mobile-tab="partners" role="menuitem">Partners</button>
-<button type="button" data-mobile-tab="vendors" role="menuitem">Vendors</button>
-<button type="button" data-mobile-tab="tasks" role="menuitem">Development tasks</button>
-<button type="button" data-mobile-tab="milestones" role="menuitem">Milestones</button>
-<button type="button" data-mobile-tab="archived" role="menuitem">Archived</button>
-<button type="button" data-mobile-tab="activity" role="menuitem">Activity history</button>
-<button type="button" data-mobile-tab="reports" role="menuitem">Reports &amp; backup</button>
-</div>
-</details></div></header><div id="quickActions"><button id="quickAddToggle" type="button" aria-label="Add transaction or task" aria-haspopup="true" aria-expanded="false" aria-controls="quickAddMenu">+</button><div id="quickAddMenu" role="menu" aria-label="Create new"><button type="button" data-add="transaction" role="menuitem"><span aria-hidden="true">＋</span> New transaction</button><button type="button" data-add="task" role="menuitem"><span aria-hidden="true">＋</span> New task</button></div></div>
+<header><div class="brand"><img class="noorpa-header-logo" src="https://www.noorpa.com/assets/images/noorpa-full-logo.webp" alt="NOORPA Private Limited"><div><small>ACCOUNTS WORKSPACE</small></div></div><div class="headright"><button class="head-icon" id="refresh" type="button" aria-label="Refresh data" title="Refresh data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-4L4 9m0-4v4h4m-4 4a8 8 0 0 0 14.9 4L20 15m0 4v-4h-4"/></svg></button><button class="head-icon" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">☀</button><div class="profile-wrap"><button class="head-icon profile-toggle" id="profileToggle" type="button" aria-label="Account options" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu" title="Account options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></button><div class="profile-menu" id="profileMenu" role="menu"><div class="profile-email-label">Signed in as</div><div class="profile-email" id="who"></div><button class="profile-signout" id="logout" type="button" role="menuitem">Sign out</button></div></div></div></header><div id="quickActions"><button id="quickAddToggle" type="button" aria-label="Add transaction or task" aria-haspopup="true" aria-expanded="false" aria-controls="quickAddMenu">+</button><div id="quickAddMenu" role="menu" aria-label="Create new"><button type="button" data-add="transaction" role="menuitem"><span aria-hidden="true">＋</span> New transaction</button><button type="button" data-add="task" role="menuitem"><span aria-hidden="true">＋</span> New task</button></div></div>
 <div class="shell"><aside><label class="hidden" for="mobileNavSelect">Go to section</label><select id="mobileNavSelect" class="mobile-nav-select" aria-label="Go to section"><option value="dashboard">Dashboard</option><option value="transactions">Transactions</option><option value="partners">Partners</option><option value="vendors">Vendors</option><option value="tasks">Development tasks</option><option value="milestones">Milestones</option><option value="archived">Archived</option><option value="activity">Activity history</option><option value="reports">Reports & backup</option></select><nav id="nav">
 <button class="active" data-tab="dashboard">Dashboard</button><button data-tab="transactions">Transactions</button><button data-tab="partners">Partners</button><button data-tab="vendors">Vendors</button><button data-tab="tasks">Development tasks</button><button data-tab="milestones">Milestones</button><button data-tab="archived">Archived</button><button data-tab="activity">Activity history</button><button data-tab="reports">Reports & backup</button>
 </nav></aside><main>
@@ -3839,9 +3824,7 @@ html[data-noorpa-app="accounts"] #workspace>header>.headright .profile-menu{
 }
 </style>
 
-<script id="noorpa-section-disclosure-sync">
-(()=>{const menu=document.getElementById('mobileSectionMenu'),panel=document.getElementById('mobileSectionPanel'),toggle=document.getElementById('sectionMenuToggle');if(!menu||!panel||!toggle)return;const sync=()=>{panel.classList.toggle('open',menu.open);toggle.setAttribute('aria-expanded',String(menu.open));};menu.addEventListener('toggle',sync);toggle.addEventListener('click',event=>{event.preventDefault();menu.open=!menu.open;sync();});sync();})();
-</script>
+
 <style id="noorpa-accounts-left-rail-responsive">
 @media(min-width:1101px){
  html[data-noorpa-app="accounts"] #workspace>header{
@@ -3953,7 +3936,57 @@ html[data-noorpa-app="accounts"] #workspace>.workspace-account-actions .profile-
  }
 }
 </style>
-<script id="noorpa-move-actions-to-workspace">
-(()=>{const w=document.getElementById('workspace');if(!w)return;const h=w.querySelector(':scope>header>.headright');if(!h)return;h.classList.add('workspace-account-actions');const shell=w.querySelector(':scope>.shell');if(shell)w.insertBefore(h,shell);else w.appendChild(h);})();
+<script id="noorpa-keep-actions-in-header">
+(()=>{const w=document.getElementById('workspace');if(!w)return;const h=w.querySelector('.workspace-account-actions')||w.querySelector(':scope>header>.headright');const header=w.querySelector(':scope>header');if(!h||!header)return;h.classList.remove('workspace-account-actions');if(h.parentElement!==header)header.appendChild(h);})();
 </script>
 </body></html>
+<style id="noorpa-mobile-header-alignment-final">
+@media(max-width:1100px){
+ html[data-noorpa-app="accounts"] #workspace>header{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:space-between!important;gap:12px!important;
+  min-height:88px!important;height:auto!important;padding:10px 14px!important;
+  overflow:visible!important
+ }
+ html[data-noorpa-app="accounts"] #workspace>header>.brand{
+  display:flex!important;flex:1 1 auto!important;min-width:0!important;
+  flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+  gap:10px!important;width:auto!important;max-width:none!important;margin:0!important
+ }
+ html[data-noorpa-app="accounts"] #workspace>header>.brand .noorpa-header-logo{
+  display:block!important;flex:0 0 auto!important;width:clamp(72px,15vw,92px)!important;
+  height:58px!important;object-fit:contain!important
+ }
+ html[data-noorpa-app="accounts"] #workspace>header>.brand>div{
+  display:flex!important;align-items:center!important;min-width:0!important
+ }
+ html[data-noorpa-app="accounts"] #workspace>header>.brand small{
+  display:block!important;white-space:nowrap!important;font-size:clamp(8px,1.6vw,11px)!important;
+  letter-spacing:.09em!important;line-height:1.2!important
+ }
+ html[data-noorpa-app="accounts"] #workspace>header>.headright{
+  display:flex!important;position:static!important;inset:auto!important;
+  flex:0 0 auto!important;align-items:center!important;justify-content:flex-end!important;
+  width:auto!important;margin:0!important;padding:0!important;gap:6px!important;
+  z-index:30!important
+ }
+ html[data-noorpa-app="accounts"] #workspace>header>.headright .head-icon,
+ html[data-noorpa-app="accounts"] #workspace>header>.headright .profile-toggle{
+  display:grid!important;place-items:center!important;flex:0 0 36px!important;
+  width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+  padding:0!important;border-radius:50%!important
+ }
+ html[data-noorpa-app="accounts"] #workspace>.workspace-account-actions{display:none!important}
+}
+@media(max-width:430px){
+ html[data-noorpa-app="accounts"] #workspace>header{gap:7px!important;padding-left:9px!important;padding-right:9px!important}
+ html[data-noorpa-app="accounts"] #workspace>header>.brand{gap:6px!important}
+ html[data-noorpa-app="accounts"] #workspace>header>.brand .noorpa-header-logo{width:68px!important;height:52px!important}
+ html[data-noorpa-app="accounts"] #workspace>header>.brand small{font-size:7px!important;letter-spacing:.06em!important}
+ html[data-noorpa-app="accounts"] #workspace>header>.headright{gap:4px!important}
+ html[data-noorpa-app="accounts"] #workspace>header>.headright .head-icon,
+ html[data-noorpa-app="accounts"] #workspace>header>.headright .profile-toggle{
+  flex-basis:32px!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important
+ }
+}
+</style>
